@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LevelUp Land — The Archipelago of Growth</title>
+<meta name="description" content="Set sail across the archipelago of growth. Every day you voyage, the islands remember — and reward you." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #05070a;
+    --fg: #eef6f8;
+    --muted: #8ea3ab;
+    --cyan: #24d0fa;
+    --cyan-soft: #8fe2fc;
+    --deep: #0a1420;
+    --font-display: "Unbounded", sans-serif;
+    --font-body: "Montserrat", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    overflow-x: hidden;
+    cursor: none;
+  }
+  @media (hover: none) { body { cursor: auto; } }
+
+  /* ---- background layers ---- */
+  #gl, #fx {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+  }
+  #fx { z-index: 1; }
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.045;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---- custom cursor ---- */
+  .cursor {
+    position: fixed;
+    top: 0; left: 0;
+    width: 320px; height: 320px;
+    margin: -160px 0 0 -160px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(36,208,250,0.16), rgba(36,208,250,0) 60%);
+    z-index: 3;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    transition: opacity 0.3s;
+    will-change: transform;
+  }
+  .cursor-dot {
+    position: fixed;
+    top: 0; left: 0;
+    width: 7px; height: 7px;
+    margin: -3.5px 0 0 -3.5px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+    z-index: 4;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  /* ---- content wrapper ---- */
+  .page { position: relative; z-index: 5; }
+
+  /* ---- nav ---- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.3rem clamp(1.25rem, 5vw, 4rem);
+    transition: background 0.4s, backdrop-filter 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(5,7,10,0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--fg); flex-shrink: 0; }
+  .brand svg { height: 1.5rem; width: auto; flex-shrink: 0; filter: drop-shadow(0 0 10px rgba(36,208,250,0.5)); }
+  .brand b { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: 0.02em; white-space: nowrap; }
+  .brand b em { font-style: normal; color: var(--cyan); }
+  .nav-right { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
+  .nav-menu { display: flex; align-items: center; gap: 0.5rem; }
+  .nav-menu a:not(.btn) { color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 600; padding: 0.5rem 0.9rem; border-radius: 999px; transition: color 0.25s, background 0.25s; }
+  .nav-menu a:not(.btn):hover { color: var(--fg); background: rgba(255,255,255,0.05); }
+  .lang-switch { position: relative; flex-shrink: 0; }
+  .lang-btn { display: inline-flex; align-items: center; gap: 0.4rem; width: fit-content; color: var(--muted); border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; padding: 0.42rem 0.75rem; background: rgba(255,255,255,0.03); font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; cursor: pointer; outline: none; transition: color .25s, border-color .25s, background .25s; }
+  .lang-btn:hover, .lang-switch.open .lang-btn { color: var(--fg); border-color: rgba(36,208,250,0.4); background: rgba(255,255,255,0.06); }
+  .lang-globe { width: 0.95rem; height: 0.95rem; flex-shrink: 0; }
+  .lang-current { white-space: nowrap; }
+  .lang-caret { width: 0.8rem; height: 0.8rem; flex-shrink: 0; opacity: 0.7; transition: transform .25s; }
+  .lang-switch.open .lang-caret { transform: rotate(180deg); }
+  .lang-menu {
+    position: absolute; top: calc(100% + 0.5rem); right: 0; z-index: 30;
+    list-style: none; margin: 0; padding: 0.4rem; min-width: 100%;
+    background: rgba(10,13,18,0.97); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .22s, transform .22s;
+  }
+  .lang-switch.open .lang-menu { opacity: 1; transform: none; pointer-events: auto; }
+  .lang-menu li { white-space: nowrap; color: var(--muted); font-size: 0.82rem; font-weight: 600; padding: 0.5rem 0.8rem; border-radius: 9px; cursor: pointer; transition: color .2s, background .2s; }
+  .lang-menu li:hover { color: var(--fg); background: rgba(255,255,255,0.06); }
+  .lang-menu li[aria-selected="true"] { color: var(--cyan); background: rgba(36,208,250,0.08); }
+  .nav-toggle { display: none; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); border-radius: 12px; cursor: pointer; padding: 0; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+  .nav-toggle span { display: block; width: 17px; height: 2px; border-radius: 2px; background: var(--fg); transition: transform .3s, opacity .3s; }
+  nav.menu-open .nav-toggle span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  nav.menu-open .nav-toggle span:nth-child(2) { opacity: 0; }
+  nav.menu-open .nav-toggle span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  @media (max-width: 860px) {
+    .nav-toggle { display: inline-flex; }
+    .nav-menu {
+      position: absolute; top: calc(100% + 0.5rem); right: clamp(1.25rem, 5vw, 4rem);
+      flex-direction: column; align-items: stretch; gap: 0.25rem;
+      min-width: 200px; padding: 0.6rem;
+      background: rgba(10,13,18,0.97); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .25s, transform .25s;
+    }
+    nav.menu-open .nav-menu { opacity: 1; transform: none; pointer-events: auto; }
+    .nav-menu a:not(.btn) { padding: 0.65rem 0.8rem; border-radius: 12px; }
+    .nav-menu .btn { justify-content: center; margin-top: 0.3rem; }
+    .lang-btn { padding: 0; width: 40px; height: 40px; justify-content: center; }
+    .lang-current, .lang-caret { display: none; }
+    .lang-globe { width: 1.05rem; height: 1.05rem; }
+    .lang-menu { min-width: 150px; }
+  }
+  .btn {
+    position: relative;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: var(--font-display);
+    font-weight: 600; font-size: 0.82rem;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    padding: 0.7rem 1.4rem;
+    border-radius: 999px;
+    text-decoration: none;
+    color: #04222b;
+    background: linear-gradient(120deg, var(--cyan), var(--cyan-soft));
+    box-shadow: 0 0 0 rgba(36,208,250,0.6);
+    transition: transform 0.25s, box-shadow 0.25s;
+    overflow: hidden;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(36,208,250,0.45); }
+  .btn.ghost {
+    color: var(--fg);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: none;
+  }
+  .btn.ghost:hover { background: rgba(255,255,255,0.08); box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+
+  /* ---- hero ---- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem clamp(1.25rem, 5vw, 4rem) 6rem;
+    position: relative;
+  }
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: clamp(0.6rem, 1.4vw, 0.75rem);
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--cyan-soft);
+    margin-bottom: 1.6rem;
+    padding-left: 0.5em;
+    opacity: 0;
+    animation: rise 1s 0.2s forwards cubic-bezier(0.2,0.8,0.2,1);
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(2.8rem, 11vw, 9rem);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.6rem;
+  }
+  .hero h1 .line { display: block; overflow: hidden; }
+  .hero h1 .line span {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: rise 1.1s forwards cubic-bezier(0.16,1,0.3,1);
+  }
+  .hero h1 .line:nth-child(1) span { animation-delay: 0.35s; }
+  .hero h1 .line:nth-child(2) span { animation-delay: 0.5s; }
+  .flow {
+    background: linear-gradient(100deg, #3a6d7d 0%, var(--cyan-soft) 25%, #ffffff 42%, var(--cyan) 58%, #3a6d7d 80%);
+    background-size: 220% auto;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: flow 7s linear infinite;
+  }
+  .hero p.lede {
+    max-width: 620px;
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    color: rgba(238,246,248,0.82);
+    margin-bottom: 2.6rem;
+    opacity: 0;
+    animation: rise 1s 0.75s forwards cubic-bezier(0.2,0.8,0.2,1);
+  }
+  .hero .cta {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    opacity: 0;
+    animation: rise 1s 0.9s forwards cubic-bezier(0.2,0.8,0.2,1);
+  }
+  .scroll-cue {
+    position: absolute;
+    bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: var(--muted); font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    opacity: 0; animation: fade 1s 1.4s forwards;
+  }
+  .scroll-cue .mouse {
+    width: 22px; height: 34px; border: 1.5px solid rgba(255,255,255,0.3); border-radius: 12px;
+    position: relative;
+  }
+  .scroll-cue .mouse::after {
+    content: ""; position: absolute; top: 6px; left: 50%; width: 3px; height: 6px; margin-left: -1.5px;
+    background: var(--cyan); border-radius: 2px; animation: wheel 1.6s infinite;
+  }
+
+  /* ---- generic reveal ---- */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s cubic-bezier(0.2,0.8,0.2,1), transform 1s cubic-bezier(0.2,0.8,0.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal.d1 { transition-delay: 0.1s; }
+  .reveal.d2 { transition-delay: 0.2s; }
+  .reveal.d3 { transition-delay: 0.3s; }
+
+  section { position: relative; padding: clamp(6rem, 14vh, 11rem) clamp(1.25rem, 5vw, 4rem); }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  .kicker { font-family: var(--font-display); font-size: 0.72rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--cyan); margin-bottom: 1.2rem; }
+
+  /* ---- manifesto ---- */
+  .manifesto h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 5.5vw, 4.2rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    max-width: 16ch;
+  }
+  .manifesto h2 .dim { color: rgba(238,246,248,0.28); }
+
+  /* ---- pillars ---- */
+  .pillars-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-bottom: 3rem; flex-wrap: wrap; }
+  .pillars-head h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 4.5vw, 3.4rem); line-height: 1.05; }
+  .pillars-head p { color: var(--muted); max-width: 34ch; }
+  .pillar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+  @media (max-width: 1080px) { .pillar-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .pillar-grid { grid-template-columns: 1fr; } }
+  .pillar {
+    position: relative;
+    padding: 2.2rem 1.8rem;
+    border-radius: 26px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.2,0.8,0.2,1), border-color 0.4s;
+    min-height: 320px;
+    display: flex; flex-direction: column;
+  }
+  .pillar::before {
+    content: ""; position: absolute; inset: -1px;
+    background: radial-gradient(500px circle at var(--mx,50%) var(--my,0%), rgba(36,208,250,0.18), transparent 40%);
+    opacity: 0; transition: opacity 0.4s; pointer-events: none;
+  }
+  .pillar:hover { transform: translateY(-6px); border-color: rgba(36,208,250,0.4); }
+  .pillar:hover::before { opacity: 1; }
+  .pillar .num { font-family: var(--font-display); font-size: 0.75rem; letter-spacing: 0.3em; color: var(--muted); }
+  .pillar .glyph { display: block; margin: 0.7rem 0 1.5rem; filter: drop-shadow(0 0 18px rgba(36,208,250,0.45)); }
+  .pillar .glyph svg { display: block; width: 54px; height: 54px; }
+  .pillar h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.55rem; margin-bottom: 0.2rem; }
+  .pillar .en { font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--cyan); margin-bottom: 1rem; }
+  .pillar p { color: rgba(238,246,248,0.72); font-size: 0.95rem; margin-top: auto; }
+
+  /* ---- marquee ---- */
+  .marquee-band { padding-top: 0; padding-bottom: clamp(5rem, 12vh, 9rem); }
+  .marquee { position: relative; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .marquee-row { display: flex; gap: 1rem; width: max-content; animation: scroll-x 32s linear infinite; }
+  .marquee-row.rev { animation-direction: reverse; animation-duration: 40s; margin-top: 1rem; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    white-space: nowrap;
+    font-family: var(--font-display); font-weight: 600; font-size: clamp(1.1rem, 3vw, 1.9rem);
+    padding: 0.6rem 1.4rem; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.09);
+    color: rgba(238,246,248,0.85);
+  }
+  .tag .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+  .tag.fill { background: linear-gradient(120deg, rgba(36,208,250,0.16), rgba(36,208,250,0.04)); color: var(--cyan-soft); }
+
+  /* ---- stats ---- */
+  .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; }
+  @media (max-width: 720px) { .stats { grid-template-columns: 1fr; } }
+  .stat { text-align: center; padding: 2.5rem 1rem; border-radius: 24px; border: 1px solid rgba(255,255,255,0.07); background: rgba(255,255,255,0.02); }
+  .stat .big { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1; }
+  .stat .lab { color: var(--muted); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-top: 0.8rem; }
+
+  /* ---- final CTA ---- */
+  .finale { text-align: center; }
+  .finale h2 { font-family: var(--font-display); font-weight: 900; font-size: clamp(2.4rem, 9vw, 7rem); line-height: 0.95; letter-spacing: -0.02em; margin-bottom: 1.6rem; }
+  .finale p { color: rgba(238,246,248,0.75); max-width: 46ch; margin: 0 auto 2.6rem; font-size: clamp(1rem,2vw,1.15rem); }
+
+  /* ---- footer ---- */
+  footer {
+    position: relative; z-index: 5;
+    padding: clamp(3.5rem, 8vh, 6rem) clamp(1.25rem, 5vw, 4rem) 2.5rem;
+    background: linear-gradient(180deg, rgba(5,7,10,0) 0%, rgba(5,7,10,0.6) 30%, rgba(5,7,10,0.92) 100%);
+  }
+  footer::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(36,208,250,0.5), transparent);
+  }
+  .foot-grid {
+    max-width: 1180px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr; gap: 2.5rem;
+  }
+  .foot-brand .brand { margin-bottom: 1.1rem; }
+  .foot-brand p { color: var(--muted); font-size: 0.9rem; max-width: 34ch; margin-bottom: 1.6rem; }
+  .socials { display: flex; gap: 0.7rem; }
+  .socials a {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1); color: var(--muted);
+    background: rgba(255,255,255,0.03);
+    transition: color 0.25s, border-color 0.25s, background 0.25s, transform 0.25s;
+  }
+  .socials a:hover {
+    color: #04222b; border-color: transparent; transform: translateY(-3px);
+    background: linear-gradient(120deg, var(--cyan), var(--cyan-soft));
+    box-shadow: 0 8px 24px rgba(36,208,250,0.4);
+  }
+  .socials svg { width: 18px; height: 18px; }
+  .foot-col h4 {
+    font-family: var(--font-display); font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.24em; text-transform: uppercase; color: var(--fg);
+    margin-bottom: 1.1rem;
+  }
+  .foot-col a { display: block; color: var(--muted); text-decoration: none; font-size: 0.92rem; padding: 0.35rem 0; transition: color 0.25s, padding-left 0.25s; }
+  .foot-col a:hover { color: var(--cyan); padding-left: 4px; }
+  .foot-bottom {
+    max-width: 1180px; margin: 3.5rem auto 0; padding-top: 1.8rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    color: var(--faint, #6b7b82); font-size: 0.8rem;
+  }
+  .foot-bottom .foot-legal { display: flex; gap: 1.5rem; }
+  .foot-bottom a { color: var(--muted); text-decoration: none; }
+  .foot-bottom a:hover { color: var(--fg); }
+  @media (max-width: 860px) {
+    .foot-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem 2rem; }
+    .foot-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 520px) {
+    .foot-grid { grid-template-columns: 1fr; }
+    .foot-bottom { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (max-width: 640px) {
+    .nav-links a.hide-sm { display: none; }
+    body { cursor: auto; }
+    .cursor, .cursor-dot { display: none; }
+  }
+
+  /* ---- keyframes ---- */
+  @keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+  @keyframes fade { to { opacity: 1; } }
+  @keyframes flow { to { background-position: -220% center; } }
+  @keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(10px); } }
+  @keyframes scroll-x { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; } }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="fx"></canvas>
+<div class="grain"></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<div class="page">
+  <nav id="nav">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 602 743" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M476.259 392.918C476.322 393.052 476.431 393.159 476.565 393.222C476.7 393.284 476.852 393.297 476.995 393.26C477.138 393.222 477.264 393.135 477.35 393.015C477.437 392.895 477.478 392.748 477.468 392.6V144.046C477.466 143.759 477.403 143.476 477.284 143.216C477.166 142.956 476.993 142.724 476.779 142.537C476.565 142.35 476.314 142.212 476.043 142.132C475.772 142.051 475.487 142.031 475.208 142.072C399.636 152.577 332.627 185.142 273.417 233.02C256.163 246.984 241.478 262.434 229.36 279.369C229.154 279.659 229.035 280 229.016 280.355C228.997 280.71 229.079 281.062 229.252 281.372C229.426 281.682 229.683 281.936 229.995 282.106C230.307 282.275 230.661 282.353 231.015 282.33C249.065 281.056 271.857 278.828 289.779 281.247C302.555 282.945 316.572 285.81 331.831 289.842C332.089 289.91 332.325 290.041 332.519 290.224C332.713 290.407 332.858 290.636 332.94 290.89C333.022 291.143 333.04 291.413 332.991 291.675C332.941 291.937 332.827 292.182 332.659 292.389C321.729 305.886 311.744 319.744 302.703 333.963C249.606 417.387 209.655 506.128 182.851 600.185C182.594 601.103 182.04 601.911 181.276 602.486C180.511 603.06 179.577 603.37 178.617 603.368H2.16558C1.87587 603.368 1.58901 603.31 1.32214 603.197C1.05528 603.085 0.813857 602.919 0.611994 602.712C0.410132 602.504 0.25201 602.258 0.147047 601.988C0.0420836 601.718 -0.00758383 601.429 0.00093694 601.14C2.12316 516.909 19.1857 434.981 51.1887 355.355C97.3151 240.628 179.509 142.645 286.978 81.8754C316.71 65.0992 353.287 46.6041 389.959 34.7303C458.379 12.5319 528.136 0.955184 599.231 0.000185178C599.593 -0.00402656 599.952 0.063644 600.288 0.199337C600.624 0.335031 600.929 0.536038 601.187 0.790674C601.445 1.04531 601.649 1.34854 601.789 1.68278C601.928 2.01702 602 2.37559 602 2.7378V601.363C602 601.869 601.802 602.355 601.45 602.713C601.098 603.071 600.62 603.273 600.122 603.273H388.621C387.626 603.273 386.653 603.559 385.817 604.095C384.982 604.631 384.32 605.395 383.91 606.297L322.217 741.747C322.081 742.045 321.854 742.291 321.568 742.449C321.281 742.608 320.952 742.67 320.628 742.627C320.303 742.585 320.001 742.439 319.766 742.212C319.531 741.985 319.375 741.688 319.321 741.365C306.014 662.865 311.744 583.059 329.093 504.59C336.192 472.374 351.727 425.866 359.08 403.041C367.59 376.598 379.21 348.903 393.938 319.956C394.146 319.546 394.437 319.183 394.792 318.89C395.147 318.596 395.56 318.379 396.004 318.25C396.448 318.122 396.915 318.086 397.375 318.144C397.836 318.202 398.28 318.353 398.681 318.588C428.732 336.223 458.559 362.04 476.259 392.918Z" fill="#24D0FA"/>
+      </svg>
+      <b>LevelUp <em>Land</em></b>
+    </a>
+    <div class="nav-right">
+      <div class="nav-menu" id="navMenu">
+        <a data-i18n="nav_world" href="#pillars">World</a>
+        <a data-i18n="nav_rewards" href="#rewards">Rewards</a>
+        <a data-i18n="nav_docs" href="https://docs.levelup.land">Docs</a>
+        <a class="btn" data-i18n="nav_cta" href="https://levelup.land/home">Set Sail →</a>
+      </div>
+      <div class="lang-switch" id="langSwitch">
+        <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+          <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>
+          <span class="lang-current" id="langCurrent">English</span>
+          <svg class="lang-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <ul class="lang-menu" id="langMenu" role="listbox">
+          <li role="option" data-lang="en">English</li>
+          <li role="option" data-lang="zh-TW">繁體中文</li>
+          <li role="option" data-lang="vi">Tiếng Việt</li>
+          <li role="option" data-lang="ja">日本語</li>
+          <li role="option" data-lang="id">Bahasa Indonesia</li>
+          <li role="option" data-lang="fr">Français</li>
+          <li role="option" data-lang="de">Deutsch</li>
+        </ul>
+      </div>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <p class="eyebrow" data-i18n="hero_eyebrow">The Archipelago of Growth</p>
+    <h1>
+      <span class="line"><span>LEVELUP</span></span>
+      <span class="line"><span class="flow">LAND</span></span>
+    </h1>
+    <p class="lede" data-i18n="hero_lede">Every day you sail, the islands remember. Grow through the tides, and the ocean pays you back — in rewards from every shore, and glory won on-chain.</p>
+    <div class="cta">
+      <a class="btn" data-i18n="hero_cta1" href="https://levelup.land/home">Begin the Voyage →</a>
+      <a class="btn ghost" data-i18n="hero_cta2" href="https://docs.levelup.land">Read the Whitepaper</a>
+    </div>
+    <div class="scroll-cue"><div class="mouse"></div><span data-i18n="scroll">Scroll</span></div>
+  </header>
+
+  <section class="manifesto">
+    <div class="wrap">
+      <p class="kicker reveal" data-i18n="man_kicker">Why we exist</p>
+      <h2 class="reveal d1" data-i18n-html="man_h2">Most people watch the sea from the shore.
+      <span class="dim">We build the ships, chart the islands, and reward everyone brave enough to sail.</span></h2>
+    </div>
+  </section>
+
+  <section id="pillars">
+    <div class="wrap">
+      <div class="pillars-head">
+        <h2 class="reveal" data-i18n-html="pil_h2">Four currents.<br>One voyage.</h2>
+        <p class="reveal d1" data-i18n="pil_p">A living world where daily persistence, real rewards, community drops, and on-chain competition flow into a single current of growth.</p>
+      </div>
+      <div class="pillar-grid">
+        <a class="pillar reveal" href="https://docs.levelup.land/level/" style="text-decoration:none;color:inherit">
+          <span class="num">01</span>
+          <span class="glyph"><svg viewBox="0 0 48 48" fill="none" stroke="#24d0fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M31 17 L21 21 L17 31 L27 27 Z"/><circle cx="24" cy="24" r="1.6" fill="#24d0fa" stroke="none"/></svg></span>
+          <h3>Level</h3>
+          <span class="en" data-i18n="p1_en">The Voyage</span>
+          <p data-i18n="p1_p">Chart your course across eight islands. Every day at sea moves you forward — and the horizon keeps rising.</p>
+        </a>
+        <a class="pillar reveal d1" href="https://docs.levelup.land/arena/" style="text-decoration:none;color:inherit">
+          <span class="num">02</span>
+          <span class="glyph"><svg viewBox="0 0 48 48" fill="none" stroke="#24d0fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="29 35 6 12 6 6 12 6 35 29"/><line x1="26" y1="38" x2="38" y2="26"/><line x1="32" y1="32" x2="40" y2="40"/><line x1="38" y1="42" x2="42" y2="38"/><polyline points="29 13 36 6 42 6 42 12 35 19"/><line x1="10" y1="28" x2="18" y2="36"/><line x1="14" y1="34" x2="8" y2="40"/><line x1="6" y1="38" x2="10" y2="42"/></svg></span>
+          <h3>Arena</h3>
+          <span class="en" data-i18n="p2_en">The Trial</span>
+          <p data-i18n="p2_p">Enter the whirlpool. On-chain, provably fair, ruthless and thrilling — where the bold are crowned and the fallen still shape the age.</p>
+        </a>
+        <a class="pillar reveal d2" href="https://docs.levelup.land/" style="text-decoration:none;color:inherit">
+          <span class="num">03</span>
+          <span class="glyph"><svg viewBox="0 0 48 48" fill="none" stroke="#24d0fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13 L18 9 L30 13 L41 9 L41 35 L30 39 L18 35 L7 39 Z"/><path d="M18 9 L18 35"/><path d="M30 13 L30 39"/><path d="M22 21 L26 25 M26 21 L22 25"/></svg></span>
+          <h3>Quest</h3>
+          <span class="en" data-i18n="p3_en">The Bounty</span>
+          <p data-i18n="p3_p">Bounties from every project on the map. Complete them, and both your treasury and your rank set sail together.</p>
+        </a>
+        <a class="pillar reveal d3" href="https://levelup.land/home" style="text-decoration:none;color:inherit">
+          <span class="num">04</span>
+          <span class="glyph"><svg viewBox="0 0 48 48" fill="none" stroke="#24d0fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21 H39 V38 A2 2 0 0 1 37 40 H11 A2 2 0 0 1 9 38 Z"/><path d="M7 15 H41 V21 H7 Z"/><path d="M24 15 V40"/><path d="M24 15 C24 9 18 8 17 12 C16.3 14.6 20.5 15 24 15"/><path d="M24 15 C24 9 30 8 31 12 C31.7 14.6 27.5 15 24 15"/></svg></span>
+          <h3>Giveaway</h3>
+          <span class="en" data-i18n="p4_en">The Draw</span>
+          <p data-i18n="p4_p">Community drops wash in from partners across the map. Complete a few social quests, enter the draw — and let the tide pick who takes the treasure.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="rewards" class="marquee-band">
+    <div class="wrap" style="margin-bottom:2.5rem">
+      <p class="kicker reveal" data-i18n="rew_kicker">Rewards from every shore</p>
+      <h2 class="reveal d1" data-i18n-html="rew_h2" style="font-family:var(--font-display);font-weight:700;font-size:clamp(1.8rem,4.5vw,3.4rem);line-height:1.05">Loot washes in<br>with every tide.</h2>
+    </div>
+    <div class="marquee">
+      <div class="marquee-row">
+        <span class="tag fill"><span class="dot"></span><span data-i18n="mq_airdrops">Partner Airdrops</span></span>
+        <span class="tag"><span data-i18n="mq_gameloot">Game Loot</span></span>
+        <span class="tag fill"><span class="dot"></span><span data-i18n="mq_usdt">USDT Prizes</span></span>
+        <span class="tag"><span data-i18n="mq_treasure">Daily Treasure</span></span>
+        <span class="tag fill"><span class="dot"></span><span data-i18n="mq_epoch">Epoch Glory</span></span>
+        <span class="tag"><span data-i18n="mq_souls">Battle Souls</span></span>
+        <span class="tag fill"><span class="dot"></span><span data-i18n="mq_points">Growth Points</span></span>
+        <span class="tag"><span data-i18n="mq_badges">Rare Badges</span></span>
+        <span class="tag fill"><span class="dot"></span><span data-i18n="mq_airdrops">Partner Airdrops</span></span>
+        <span class="tag"><span data-i18n="mq_gameloot">Game Loot</span></span>
+        <span class="tag fill"><span class="dot"></span><span data-i18n="mq_usdt">USDT Prizes</span></span>
+        <span class="tag"><span data-i18n="mq_treasure">Daily Treasure</span></span>
+        <span class="tag fill"><span class="dot"></span><span data-i18n="mq_epoch">Epoch Glory</span></span>
+        <span class="tag"><span data-i18n="mq_souls">Battle Souls</span></span>
+        <span class="tag fill"><span class="dot"></span><span data-i18n="mq_points">Growth Points</span></span>
+        <span class="tag"><span data-i18n="mq_badges">Rare Badges</span></span>
+      </div>
+      <div class="marquee-row rev">
+        <span class="tag"><span data-i18n="mq_crown">Sovereign's Crown</span></span>
+        <span class="tag fill"><span class="dot"></span><span data-i18n="mq_crystals">Mind Crystals</span></span>
+        <span class="tag"><span data-i18n="mq_votes">Endorsement Votes</span></span>
+        <span class="tag fill"><span class="dot"></span><span data-i18n="mq_chests">Legendary Chests</span></span>
+        <span class="tag"><span data-i18n="mq_chieftain">Grand Chieftain</span></span>
+        <span class="tag fill"><span class="dot"></span><span data-i18n="mq_atoll">Treasure Atoll</span></span>
+        <span class="tag"><span data-i18n="mq_crown">Sovereign's Crown</span></span>
+        <span class="tag fill"><span class="dot"></span><span data-i18n="mq_crystals">Mind Crystals</span></span>
+        <span class="tag"><span data-i18n="mq_votes">Endorsement Votes</span></span>
+        <span class="tag fill"><span class="dot"></span><span data-i18n="mq_chests">Legendary Chests</span></span>
+        <span class="tag"><span data-i18n="mq_chieftain">Grand Chieftain</span></span>
+        <span class="tag fill"><span class="dot"></span><span data-i18n="mq_atoll">Treasure Atoll</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat reveal"><div class="big flow" data-i18n="stat1_num">100K+</div><div class="lab" data-i18n="stat1_label">Voyagers Aboard</div></div>
+        <div class="stat reveal d1"><div class="big flow" data-i18n="stat2_num">500K+</div><div class="lab" data-i18n="stat2_label">Rewards Distributed</div></div>
+        <div class="stat reveal d2"><div class="big flow" data-i18n="stat3_num">100%</div><div class="lab" data-i18n="stat3_label">On-Chain Fair</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="finale">
+    <div class="wrap">
+      <h2 class="reveal"><span class="flow" data-i18n="fin_h2">The tide is rising.</span></h2>
+      <p class="reveal d1" data-i18n="fin_p">The archipelago has lit its beacon. Your ship waits at the shore. The only question left — when do you set sail?</p>
+      <div class="reveal d2" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <a class="btn" data-i18n="fin_cta1" href="https://levelup.land/home">Set Sail Now →</a>
+        <a class="btn ghost" data-i18n="fin_cta2" href="https://docs.levelup.land">Explore the Docs</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 602 743" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M476.259 392.918C476.322 393.052 476.431 393.159 476.565 393.222C476.7 393.284 476.852 393.297 476.995 393.26C477.138 393.222 477.264 393.135 477.35 393.015C477.437 392.895 477.478 392.748 477.468 392.6V144.046C477.466 143.759 477.403 143.476 477.284 143.216C477.166 142.956 476.993 142.724 476.779 142.537C476.565 142.35 476.314 142.212 476.043 142.132C475.772 142.051 475.487 142.031 475.208 142.072C399.636 152.577 332.627 185.142 273.417 233.02C256.163 246.984 241.478 262.434 229.36 279.369C229.154 279.659 229.035 280 229.016 280.355C228.997 280.71 229.079 281.062 229.252 281.372C229.426 281.682 229.683 281.936 229.995 282.106C230.307 282.275 230.661 282.353 231.015 282.33C249.065 281.056 271.857 278.828 289.779 281.247C302.555 282.945 316.572 285.81 331.831 289.842C332.089 289.91 332.325 290.041 332.519 290.224C332.713 290.407 332.858 290.636 332.94 290.89C333.022 291.143 333.04 291.413 332.991 291.675C332.941 291.937 332.827 292.182 332.659 292.389C321.729 305.886 311.744 319.744 302.703 333.963C249.606 417.387 209.655 506.128 182.851 600.185C182.594 601.103 182.04 601.911 181.276 602.486C180.511 603.06 179.577 603.37 178.617 603.368H2.16558C1.87587 603.368 1.58901 603.31 1.32214 603.197C1.05528 603.085 0.813857 602.919 0.611994 602.712C0.410132 602.504 0.25201 602.258 0.147047 601.988C0.0420836 601.718 -0.00758383 601.429 0.00093694 601.14C2.12316 516.909 19.1857 434.981 51.1887 355.355C97.3151 240.628 179.509 142.645 286.978 81.8754C316.71 65.0992 353.287 46.6041 389.959 34.7303C458.379 12.5319 528.136 0.955184 599.231 0.000185178C599.593 -0.00402656 599.952 0.063644 600.288 0.199337C600.624 0.335031 600.929 0.536038 601.187 0.790674C601.445 1.04531 601.649 1.34854 601.789 1.68278C601.928 2.01702 602 2.37559 602 2.7378V601.363C602 601.869 601.802 602.355 601.45 602.713C601.098 603.071 600.62 603.273 600.122 603.273H388.621C387.626 603.273 386.653 603.559 385.817 604.095C384.982 604.631 384.32 605.395 383.91 606.297L322.217 741.747C322.081 742.045 321.854 742.291 321.568 742.449C321.281 742.608 320.952 742.67 320.628 742.627C320.303 742.585 320.001 742.439 319.766 742.212C319.531 741.985 319.375 741.688 319.321 741.365C306.014 662.865 311.744 583.059 329.093 504.59C336.192 472.374 351.727 425.866 359.08 403.041C367.59 376.598 379.21 348.903 393.938 319.956C394.146 319.546 394.437 319.183 394.792 318.89C395.147 318.596 395.56 318.379 396.004 318.25C396.448 318.122 396.915 318.086 397.375 318.144C397.836 318.202 398.28 318.353 398.681 318.588C428.732 336.223 458.559 362.04 476.259 392.918Z" fill="#24D0FA"/>
+        </svg>
+        <b>LevelUp <em>Land</em></b>
+      </a>
+      <p data-i18n="foot_p">The archipelago of growth. Sail daily, grow endlessly, and let the ocean reward you — from every shore, and on-chain.</p>
+      <div class="socials">
+        <a href="https://x.com/Level_Up_quest" aria-label="X" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://t.me/LEVELUP_DAO" aria-label="Telegram" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+        </a>
+        <a href="https://discord.gg/35RpYtTNuV" aria-label="Discord" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.369a19.79 19.79 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0a12.6 12.6 0 0 0-.617-1.25a.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.369a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.078.078 0 0 0 .084-.028a14.1 14.1 0 0 0 1.226-1.994a.076.076 0 0 0-.041-.106a13.1 13.1 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.011c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127a12.3 12.3 0 0 1-1.873.891a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.84 19.84 0 0 0 6.002-3.03a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 0 0-.031-.03zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419c0-1.333.955-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.332-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419c0-1.333.955-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.332-.946 2.418-2.157 2.418z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4 data-i18n="foot_c1">The World</h4>
+      <a href="https://levelup.land/level">Level</a>
+      <a href="https://levelup.land/arena">Arena</a>
+      <a href="https://levelup.land/quest">Quest</a>
+      <a href="https://levelup.land/giveaway">Giveaway</a>
+    </div>
+    <div class="foot-col">
+      <h4 data-i18n="foot_c2">Resources</h4>
+      <a href="https://docs.levelup.land/whitepaper/" data-i18n="foot_whitepaper">Whitepaper</a>
+      <a href="https://docs.levelup.land" data-i18n="foot_docs">Docs</a>
+      <a href="https://levelup.land/home" data-i18n="foot_launch">Launch App</a>
+    </div>
+    <div class="foot-col">
+      <h4 data-i18n="foot_c3">Community</h4>
+      <a href="https://x.com/Level_Up_quest" target="_blank" rel="noopener">X / Twitter</a>
+      <a href="https://t.me/LEVELUP_DAO" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://discord.gg/35RpYtTNuV" target="_blank" rel="noopener">Discord</a>
+    </div>
+    <div class="foot-col">
+      <h4 data-i18n="foot_c4">Contact</h4>
+      <a href="https://tally.so/r/A7LREl" target="_blank" rel="noopener" data-i18n="foot_support">Support</a>
+      <a href="https://tally.so/r/dWxGBr" target="_blank" rel="noopener" data-i18n="foot_business">Business</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span data-i18n="foot_copy">© 2026 LevelUp Land. The Archipelago of Growth.</span>
+    <div class="foot-legal">
+      <a href="#top" data-i18n="foot_terms">Terms</a>
+      <a href="#top" data-i18n="foot_privacy">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============ WebGL fluid ocean shader ============ */
+(function () {
+  const canvas = document.getElementById('gl');
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+  if (!gl) {
+    document.body.style.background = 'radial-gradient(120% 90% at 50% 0%, #0d2231, #05070a 70%)';
+    return;
+  }
+
+  const vsrc = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.0,1.0);}';
+  const fsrc = [
+    'precision highp float;',
+    'uniform vec2 u_res;uniform float u_time;uniform vec2 u_mouse;',
+    'float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
+    'float noise(vec2 p){vec2 i=floor(p),f=fract(p);float a=hash(i),b=hash(i+vec2(1.,0.)),c=hash(i+vec2(0.,1.)),d=hash(i+vec2(1.,1.));vec2 u=f*f*(3.-2.*f);return mix(mix(a,b,u.x),mix(c,d,u.x),u.y);}',
+    'float fbm(vec2 p){float v=0.,a=0.5;for(int i=0;i<6;i++){v+=a*noise(p);p*=2.02;a*=0.5;}return v;}',
+    'void main(){',
+    ' vec2 uv=gl_FragCoord.xy/u_res.xy;',
+    ' vec2 p=uv;p.x*=u_res.x/u_res.y;',
+    ' float t=u_time*0.05;',
+    ' vec2 q=vec2(fbm(p*1.6+vec2(0.0,t)),fbm(p*1.6+vec2(5.2,1.3)-t));',
+    ' vec2 r=vec2(fbm(p*1.6+3.5*q+vec2(1.7,9.2)+t*0.6),fbm(p*1.6+3.5*q+vec2(8.3,2.8)-t*0.6));',
+    ' float f=fbm(p*1.6+3.5*r);',
+    ' vec3 deep=vec3(0.015,0.035,0.06);',
+    ' vec3 mid=vec3(0.02,0.16,0.24);',
+    ' vec3 teal=vec3(0.03,0.45,0.55);',
+    ' vec3 cyan=vec3(0.14,0.82,0.98);',
+    ' vec3 col=deep;',
+    ' col=mix(col,mid,smoothstep(0.0,0.7,f));',
+    ' col=mix(col,teal,smoothstep(0.45,1.0,f)*0.85);',
+    ' col=mix(col,cyan,pow(smoothstep(0.62,1.0,f),2.0)*0.6);',
+    ' col+=cyan*pow(f,3.0)*0.45;',
+    ' col*=mix(0.5,1.2,uv.y);',
+    ' float vig=smoothstep(1.25,0.25,length(uv-0.5));col*=vig;',
+    ' float md=length((uv-u_mouse)*vec2(u_res.x/u_res.y,1.0));',
+    ' col+=cyan*0.10*smoothstep(0.45,0.0,md);',
+    ' col=pow(col,vec3(0.85));',
+    ' gl_FragColor=vec4(col,1.0);',
+    '}'
+  ].join('\n');
+
+  function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, vsrc));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fsrc));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+  const uRes = gl.getUniformLocation(prog, 'u_res');
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  const mouse = { x: 0.5, y: 0.65, tx: 0.5, ty: 0.65 };
+  const DPR = Math.min(window.devicePixelRatio || 1, 1.75);
+  function resize() {
+    canvas.width = Math.floor(innerWidth * DPR);
+    canvas.height = Math.floor(innerHeight * DPR);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  window.addEventListener('resize', resize); resize();
+  window.addEventListener('pointermove', function (e) { mouse.tx = e.clientX / innerWidth; mouse.ty = 1 - e.clientY / innerHeight; });
+
+  const start = performance.now();
+  function frame(now) {
+    mouse.x += (mouse.tx - mouse.x) * 0.05;
+    mouse.y += (mouse.ty - mouse.y) * 0.05;
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform1f(uTime, (now - start) / 1000);
+    gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ============ floating plankton particles ============ */
+(function () {
+  const c = document.getElementById('fx');
+  const ctx = c.getContext('2d');
+  let w, h, parts;
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function resize() {
+    w = c.width = innerWidth * DPR; h = c.height = innerHeight * DPR;
+    const count = Math.min(90, Math.floor(innerWidth / 16));
+    parts = Array.from({ length: count }, function () {
+      return { x: Math.random() * w, y: Math.random() * h, r: (Math.random() * 1.8 + 0.4) * DPR, s: Math.random() * 0.3 + 0.05, drift: Math.random() * 0.4 - 0.2, a: Math.random() * 0.5 + 0.2, ph: Math.random() * 6.28 };
+    });
+  }
+  window.addEventListener('resize', resize); resize();
+  let ty = 0;
+  window.addEventListener('scroll', function () { ty = window.scrollY; }, { passive: true });
+  function frame(t) {
+    ctx.clearRect(0, 0, w, h);
+    for (const p of parts) {
+      p.y -= p.s * DPR; p.x += Math.sin(t / 2000 + p.ph) * p.drift;
+      if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+      const tw = 0.6 + 0.4 * Math.sin(t / 700 + p.ph);
+      ctx.beginPath();
+      ctx.arc(p.x, (p.y - ty * DPR * 0.15 * p.s * 6) % (h + 20), p.r, 0, 6.2832);
+      ctx.fillStyle = 'rgba(36,208,250,' + (p.a * tw) + ')';
+      ctx.shadowBlur = 8 * DPR; ctx.shadowColor = 'rgba(36,208,250,0.8)';
+      ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ============ custom cursor ============ */
+(function () {
+  const cur = document.getElementById('cursor'), dot = document.getElementById('cursorDot');
+  if (!cur) return;
+  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
+  window.addEventListener('pointermove', function (e) {
+    x = e.clientX; y = e.clientY;
+    dot.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  });
+  (function loop() {
+    cx += (x - cx) * 0.12; cy += (y - cy) * 0.12;
+    cur.style.transform = 'translate(' + cx + 'px,' + cy + 'px)';
+    requestAnimationFrame(loop);
+  })();
+  document.querySelectorAll('a, button').forEach(function (el) {
+    el.addEventListener('pointerenter', function () { cur.style.opacity = '1.6'; dot.style.transform += ' scale(2)'; });
+  });
+})();
+
+/* ============ nav scroll + reveals + pillar spotlight ============ */
+(function () {
+  const nav = document.getElementById('nav');
+  const onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 40); };
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+  const io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.18 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  document.querySelectorAll('.pillar').forEach(function (card) {
+    card.addEventListener('pointermove', function (e) {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+    });
+  });
+})();
+
+/* ============ i18n + mobile menu ============ */
+(function () {
+  const I18N = {
+    en: {
+      nav_world:"World", nav_rewards:"Rewards", nav_docs:"Docs", nav_cta:"Set Sail →",
+      hero_eyebrow:"The Archipelago of Growth",
+      hero_lede:"Every day you sail, the islands remember. Grow through the tides, and the ocean pays you back — in rewards from every shore, and glory won on-chain.",
+      hero_cta1:"Begin the Voyage →", hero_cta2:"Read the Whitepaper", scroll:"Scroll",
+      man_kicker:"Why we exist",
+      man_h2:'Most people watch the sea from the shore. <span class="dim">We build the ships, chart the islands, and reward everyone brave enough to sail.</span>',
+      pil_h2:"Four currents.<br>One voyage.",
+      pil_p:"A living world where daily persistence, real rewards, community drops, and on-chain competition flow into a single current of growth.",
+      p1_en:"The Voyage", p1_p:"Chart your course across eight islands. Every day at sea moves you forward — and the horizon keeps rising.",
+      p2_en:"The Trial", p2_p:"Enter the whirlpool. On-chain, provably fair, ruthless and thrilling — where the bold are crowned and the fallen still shape the age.",
+      p3_en:"The Bounty", p3_p:"Bounties from every project on the map. Complete them, and both your treasury and your rank set sail together.",
+      p4_en:"The Draw", p4_p:"Community drops wash in from partners across the map. Complete a few social quests, enter the draw — and let the tide pick who takes the treasure.",
+      rew_kicker:"Rewards from every shore", rew_h2:"Loot washes in<br>with every tide.",
+      mq_airdrops:"Partner Airdrops", mq_gameloot:"Game Loot", mq_usdt:"USDT Prizes", mq_treasure:"Daily Treasure", mq_epoch:"Epoch Glory", mq_souls:"Battle Souls", mq_points:"Growth Points", mq_badges:"Rare Badges", mq_crown:"Sovereign's Crown", mq_crystals:"Mind Crystals", mq_votes:"Endorsement Votes", mq_chests:"Legendary Chests", mq_chieftain:"Grand Chieftain", mq_atoll:"Treasure Atoll",
+      stat1_num:"100K+", stat1_label:"Voyagers Aboard", stat2_num:"500K+", stat2_label:"Rewards Distributed", stat3_num:"100%", stat3_label:"On-Chain Fair",
+      fin_h2:"The tide is rising.", fin_p:"The archipelago has lit its beacon. Your ship waits at the shore. The only question left — when do you set sail?", fin_cta1:"Set Sail Now →", fin_cta2:"Explore the Docs",
+      foot_p:"The archipelago of growth. Sail daily, grow endlessly, and let the ocean reward you — from every shore, and on-chain.",
+      foot_c1:"The World", foot_c2:"Resources", foot_c3:"Community", foot_whitepaper:"Whitepaper", foot_docs:"Docs", foot_launch:"Launch App", foot_c4:"Contact", foot_support:"Support", foot_business:"Business",
+      foot_copy:"© 2026 LevelUp Land. The Archipelago of Growth.", foot_terms:"Terms", foot_privacy:"Privacy"
+    },
+    "zh-TW": {
+      nav_world:"世界", nav_rewards:"獎勵", nav_docs:"文件", nav_cta:"啟航 →",
+      hero_eyebrow:"成長者的群島",
+      hero_lede:"每一天啟航，群島都記得。在潮汐中成長，海洋會回報你 —— 來自每一片海岸的獎勵，以及鏈上贏得的榮耀。",
+      hero_cta1:"開始航程 →", hero_cta2:"閱讀白皮書", scroll:"向下滑動",
+      man_kicker:"我們為何存在",
+      man_h2:'大多數人只是在岸邊眺望大海。<span class="dim">而我們打造船隻、繪製群島，並獎勵每一個敢於啟航的人。</span>',
+      pil_h2:"四道洋流。<br>同一場航程。",
+      pil_p:"一個鮮活的世界，讓每日的堅持、真實的獎勵、社群空投與鏈上競技，匯流成同一道成長的洋流。",
+      p1_en:"航程", p1_p:"在八座島嶼之間規劃你的航線。每一天出海都讓你前進一步 —— 而地平線永遠在向上延伸。",
+      p2_en:"試煉", p2_p:"踏入漩渦。完全鏈上、可驗證公平、殘酷而熱血 —— 勇者在此加冕，倒下者亦能左右整個紀元。",
+      p3_en:"懸賞", p3_p:"來自地圖上每個項目的懸賞。完成它們，你的財富與等級將一同揚帆起航。",
+      p4_en:"開獎", p4_p:"來自各方夥伴的社群空投隨潮而來。完成幾個社交任務、參與抽獎 —— 讓潮汐決定誰能帶走寶藏。",
+      rew_kicker:"來自每一片海岸的獎勵", rew_h2:"戰利品隨著<br>每一次潮汐湧上岸",
+      mq_airdrops:"合作方空投", mq_gameloot:"遊戲戰利品", mq_usdt:"USDT 獎金", mq_treasure:"每日寶藏", mq_epoch:"紀元榮耀", mq_souls:"戰魂", mq_points:"成長點數", mq_badges:"稀有徽章", mq_crown:"君臨之冠", mq_crystals:"念力鑽石", mq_votes:"擁立票", mq_chests:"傳說寶箱", mq_chieftain:"大酋", mq_atoll:"寶藏環礁",
+      stat1_num:"10萬+", stat1_label:"登船的航海者", stat2_num:"50萬+", stat2_label:"已發放獎勵", stat3_num:"100%", stat3_label:"鏈上公平",
+      fin_h2:"潮水正在上漲", fin_p:"群島已點亮燈塔。你的船就停在岸邊。只剩一個問題 —— 你何時啟航？", fin_cta1:"立即啟航 →", fin_cta2:"瀏覽文件",
+      foot_p:"成長者的群島。每日啟航，無盡成長，讓海洋回報你 —— 來自每一片海岸，也來自鏈上。",
+      foot_c1:"世界", foot_c2:"資源", foot_c3:"社群", foot_whitepaper:"白皮書", foot_docs:"文件", foot_launch:"啟動應用", foot_c4:"聯絡", foot_support:"支援", foot_business:"商務合作",
+      foot_copy:"© 2026 LevelUp Land. 成長者的群島。", foot_terms:"條款", foot_privacy:"隱私"
+    },
+    vi: {
+      nav_world:"Thế Giới", nav_rewards:"Phần Thưởng", nav_docs:"Tài Liệu", nav_cta:"Ra Khơi →",
+      hero_eyebrow:"Quần Đảo Của Sự Trưởng Thành",
+      hero_lede:"Mỗi ngày ra khơi, quần đảo đều ghi nhớ. Trưởng thành qua từng con sóng, và đại dương sẽ đền đáp bạn — bằng phần thưởng từ mọi bến bờ, và vinh quang giành được trên chuỗi.",
+      hero_cta1:"Bắt Đầu Hành Trình →", hero_cta2:"Đọc Sách Trắng", scroll:"Cuộn xuống",
+      man_kicker:"Vì sao chúng tôi tồn tại",
+      man_h2:'Hầu hết mọi người chỉ ngắm biển từ bờ. <span class="dim">Chúng tôi đóng những con tàu, vẽ nên quần đảo, và tưởng thưởng cho mọi người đủ can đảm ra khơi.</span>',
+      pil_h2:"Bốn dòng hải lưu.<br>Một hành trình.",
+      pil_p:"Một thế giới sống động, nơi sự kiên trì mỗi ngày, phần thưởng thực, các đợt phát thưởng cộng đồng và cuộc đua on-chain hòa vào một dòng chảy trưởng thành duy nhất.",
+      p1_en:"Hành Trình", p1_p:"Vạch lộ trình qua tám hòn đảo. Mỗi ngày ra khơi đưa bạn tiến lên — và chân trời cứ mãi vươn cao.",
+      p2_en:"Thử Thách", p2_p:"Bước vào xoáy nước. Hoàn toàn on-chain, công bằng có thể kiểm chứng, khốc liệt và nghẹt thở — nơi kẻ gan dạ đăng quang và người ngã xuống vẫn định hình cả kỷ nguyên.",
+      p3_en:"Tiền Thưởng", p3_p:"Những nhiệm vụ thưởng từ mọi dự án trên bản đồ. Hoàn thành chúng, cả kho báu lẫn thứ hạng của bạn cùng nhau ra khơi.",
+      p4_en:"Vòng Quay", p4_p:"Những đợt phát thưởng cộng đồng dạt vào từ các đối tác khắp bản đồ. Hoàn thành vài nhiệm vụ mạng xã hội, tham gia vòng quay — và để con sóng chọn ai mang được kho báu.",
+      rew_kicker:"Phần thưởng từ mọi bến bờ", rew_h2:"Chiến lợi phẩm dạt vào<br>theo mỗi con sóng.",
+      mq_airdrops:"Airdrop Đối Tác", mq_gameloot:"Chiến Lợi Phẩm", mq_usdt:"Giải Thưởng USDT", mq_treasure:"Kho Báu Hằng Ngày", mq_epoch:"Vinh Quang Kỷ Nguyên", mq_souls:"Chiến Hồn", mq_points:"Điểm Trưởng Thành", mq_badges:"Huy Hiệu Hiếm", mq_crown:"Vương Miện Sovereign", mq_crystals:"Kim Cương Niệm Lực", mq_votes:"Phiếu Suy Tôn", mq_chests:"Rương Huyền Thoại", mq_chieftain:"Đại Tù Trưởng", mq_atoll:"Đảo San Hô Kho Báu",
+      stat1_num:"100K+", stat1_label:"Thủy Thủ Đã Lên Tàu", stat2_num:"500K+", stat2_label:"Phần Thưởng Đã Phát", stat3_num:"100%", stat3_label:"Công Bằng On-Chain",
+      fin_h2:"Thủy triều đang dâng.", fin_p:"Quần đảo đã thắp lên ngọn hải đăng. Con tàu của bạn đang đợi bên bờ. Chỉ còn một câu hỏi — khi nào bạn ra khơi?", fin_cta1:"Ra Khơi Ngay →", fin_cta2:"Khám Phá Tài Liệu",
+      foot_p:"Quần đảo của sự trưởng thành. Ra khơi mỗi ngày, trưởng thành không ngừng, và để đại dương đền đáp bạn — từ mọi bến bờ, và trên chuỗi.",
+      foot_c1:"Thế Giới", foot_c2:"Tài Nguyên", foot_c3:"Cộng Đồng", foot_whitepaper:"Sách Trắng", foot_docs:"Tài Liệu", foot_launch:"Mở Ứng Dụng", foot_c4:"Liên Hệ", foot_support:"Hỗ trợ", foot_business:"Hợp tác",
+      foot_copy:"© 2026 LevelUp Land. Quần đảo của sự trưởng thành.", foot_terms:"Điều Khoản", foot_privacy:"Bảo Mật"
+    },
+    ja: {
+      nav_world:"ワールド", nav_rewards:"報酬", nav_docs:"ドキュメント", nav_cta:"航海に出る →",
+      hero_eyebrow:"成長の群島",
+      hero_lede:"航海するたび、群島はそれを記憶する。潮の流れとともに成長すれば、海はあなたに報いる —— あらゆる岸辺からの報酬と、オンチェーンで勝ち取る栄光を。",
+      hero_cta1:"航海を始める →", hero_cta2:"ホワイトペーパーを読む", scroll:"スクロール",
+      man_kicker:"私たちの存在理由",
+      man_h2:'多くの人は岸から海を眺めるだけだ。<span class="dim">私たちは船を造り、島々を描き、航海に挑むすべての者に報いる。</span>',
+      pil_h2:"四つの海流。<br>ひとつの航海。",
+      pil_p:"日々の継続、本物の報酬、コミュニティ配布、そしてオンチェーンの競争が、ひとつの成長の流れへと合流する生きた世界。",
+      p1_en:"航海", p1_p:"八つの島を巡る航路を描こう。海に出る一日ごとに前へ進み —— 水平線は絶えず高くなっていく。",
+      p2_en:"試練", p2_p:"渦へ飛び込め。オンチェーンで検証可能な公平さ、非情でスリリング —— 勇者は戴冠し、倒れし者もなお時代を形づくる。",
+      p3_en:"報奨", p3_p:"地図上のあらゆるプロジェクトからの報奨。それを達成すれば、あなたの財産と称号がともに帆を上げる。",
+      p4_en:"抽選", p4_p:"マップ各地のパートナーからコミュニティ配布が潮とともに流れ着く。いくつかのソーシャルクエストを達成して抽選に参加 —— 誰が宝を手にするかは潮が決める。",
+      rew_kicker:"あらゆる岸辺からの報酬", rew_h2:"戦利品は<br>潮のたびに打ち寄せる。",
+      mq_airdrops:"パートナーエアドロップ", mq_gameloot:"ゲーム戦利品", mq_usdt:"USDT 賞金", mq_treasure:"毎日の宝物", mq_epoch:"紀元の栄光", mq_souls:"戦魂", mq_points:"成長ポイント", mq_badges:"レアバッジ", mq_crown:"君臨の王冠", mq_crystals:"念力クリスタル", mq_votes:"擁立票", mq_chests:"伝説の宝箱", mq_chieftain:"大酋長", mq_atoll:"宝の環礁",
+      stat1_num:"10万+", stat1_label:"乗船した航海者", stat2_num:"50万+", stat2_label:"配布済みの報酬", stat3_num:"100%", stat3_label:"オンチェーンで公平",
+      fin_h2:"潮が満ちてくる。", fin_p:"群島は灯台を灯した。あなたの船は岸で待っている。残された問いはただ一つ —— いつ航海に出るのか？", fin_cta1:"今すぐ航海へ →", fin_cta2:"ドキュメントを見る",
+      foot_p:"成長の群島。毎日航海し、限りなく成長し、海に報いてもらおう —— あらゆる岸辺から、そしてオンチェーンで。",
+      foot_c1:"ワールド", foot_c2:"リソース", foot_c3:"コミュニティ", foot_whitepaper:"ホワイトペーパー", foot_docs:"ドキュメント", foot_launch:"アプリを開く", foot_c4:"お問い合わせ", foot_support:"サポート", foot_business:"ビジネス",
+      foot_copy:"© 2026 LevelUp Land. 成長の群島。", foot_terms:"利用規約", foot_privacy:"プライバシー"
+    },
+    id: {
+      nav_world:"Dunia", nav_rewards:"Hadiah", nav_docs:"Dokumen", nav_cta:"Berlayar →",
+      hero_eyebrow:"Kepulauan Pertumbuhan",
+      hero_lede:"Setiap hari kamu berlayar, kepulauan mengingatnya. Bertumbuhlah bersama pasang surut, dan samudra akan membalasmu — dengan hadiah dari setiap pesisir, dan kejayaan yang diraih on-chain.",
+      hero_cta1:"Mulai Petualangan →", hero_cta2:"Baca Whitepaper", scroll:"Gulir",
+      man_kicker:"Alasan kami ada",
+      man_h2:'Kebanyakan orang hanya menatap laut dari pantai. <span class="dim">Kami membangun kapal, memetakan kepulauan, dan memberi hadiah bagi setiap orang yang berani berlayar.</span>',
+      pil_h2:"Empat arus.<br>Satu pelayaran.",
+      pil_p:"Dunia hidup tempat kegigihan harian, hadiah nyata, drop komunitas, dan kompetisi on-chain mengalir menjadi satu arus pertumbuhan.",
+      p1_en:"Pelayaran", p1_p:"Petakan rutemu melintasi delapan pulau. Setiap hari di laut membawamu maju — dan cakrawala terus meninggi.",
+      p2_en:"Ujian", p2_p:"Masuki pusaran. Sepenuhnya on-chain, adil dan terbukti, kejam sekaligus mendebarkan — tempat yang berani dinobatkan dan yang gugur pun tetap membentuk zaman.",
+      p3_en:"Sayembara", p3_p:"Sayembara dari setiap proyek di peta. Selesaikan, dan perbendaharaan serta peringkatmu berlayar bersama.",
+      p4_en:"Undian", p4_p:"Drop komunitas dari mitra di seluruh peta berdatangan bersama ombak. Selesaikan beberapa misi sosial, ikuti undian — dan biarkan pasang memilih siapa yang membawa harta.",
+      rew_kicker:"Hadiah dari setiap pesisir", rew_h2:"Rampasan berdatangan<br>bersama setiap pasang.",
+      mq_airdrops:"Airdrop Mitra", mq_gameloot:"Rampasan Game", mq_usdt:"Hadiah USDT", mq_treasure:"Harta Harian", mq_epoch:"Kejayaan Epoch", mq_souls:"Jiwa Perang", mq_points:"Poin Pertumbuhan", mq_badges:"Lencana Langka", mq_crown:"Mahkota Sovereign", mq_crystals:"Kristal Pikiran", mq_votes:"Suara Dukungan", mq_chests:"Peti Legendaris", mq_chieftain:"Panglima Agung", mq_atoll:"Atol Harta",
+      stat1_num:"100K+", stat1_label:"Pelaut di Kapal", stat2_num:"500K+", stat2_label:"Hadiah Dibagikan", stat3_num:"100%", stat3_label:"Adil On-Chain",
+      fin_h2:"Air pasang mulai naik.", fin_p:"Kepulauan telah menyalakan mercusuarnya. Kapalmu menunggu di pantai. Tinggal satu pertanyaan — kapan kamu berlayar?", fin_cta1:"Berlayar Sekarang →", fin_cta2:"Jelajahi Dokumen",
+      foot_p:"Kepulauan pertumbuhan. Berlayar setiap hari, bertumbuh tanpa henti, dan biarkan samudra membalasmu — dari setiap pesisir, dan on-chain.",
+      foot_c1:"Dunia", foot_c2:"Sumber Daya", foot_c3:"Komunitas", foot_whitepaper:"Whitepaper", foot_docs:"Dokumen", foot_launch:"Buka Aplikasi", foot_c4:"Kontak", foot_support:"Dukungan", foot_business:"Bisnis",
+      foot_copy:"© 2026 LevelUp Land. Kepulauan Pertumbuhan.", foot_terms:"Ketentuan", foot_privacy:"Privasi"
+    },
+    fr: {
+      nav_world:"L'Univers", nav_rewards:"Récompenses", nav_docs:"Docs", nav_cta:"Prendre le large →",
+      hero_eyebrow:"L'Archipel de la Croissance",
+      hero_lede:"Chaque jour où vous naviguez, les îles s'en souviennent. Grandissez au gré des marées, et l'océan vous le rend — en récompenses venues de chaque rivage, et en gloire gagnée on-chain.",
+      hero_cta1:"Commencer le voyage →", hero_cta2:"Lire le livre blanc", scroll:"Défiler",
+      man_kicker:"Notre raison d'être",
+      man_h2:'La plupart des gens regardent la mer depuis le rivage. <span class="dim">Nous construisons les navires, cartographions les îles et récompensons quiconque a le courage de prendre le large.</span>',
+      pil_h2:"Quatre courants.<br>Un seul voyage.",
+      pil_p:"Un monde vivant où la persévérance quotidienne, les vraies récompenses, les drops communautaires et la compétition on-chain se fondent en un seul courant de croissance.",
+      p1_en:"Le Voyage", p1_p:"Tracez votre route à travers huit îles. Chaque jour en mer vous fait avancer — et l'horizon ne cesse de s'élever.",
+      p2_en:"L'Épreuve", p2_p:"Entrez dans le tourbillon. On-chain, équitable et vérifiable, impitoyable et grisant — où les audacieux sont couronnés et où les vaincus façonnent encore l'ère.",
+      p3_en:"La Prime", p3_p:"Des primes de chaque projet sur la carte. Accomplissez-les, et votre trésor comme votre rang prennent le large ensemble.",
+      p4_en:"Le Tirage", p4_p:"Des drops communautaires affluent des partenaires de toute la carte. Accomplissez quelques quêtes sociales, participez au tirage — et laissez la marée choisir qui emporte le trésor.",
+      rew_kicker:"Des récompenses de chaque rivage", rew_h2:"Le butin déferle<br>à chaque marée.",
+      mq_airdrops:"Airdrops partenaires", mq_gameloot:"Butin de jeu", mq_usdt:"Prix en USDT", mq_treasure:"Trésor quotidien", mq_epoch:"Gloire d'époque", mq_souls:"Âmes de bataille", mq_points:"Points de croissance", mq_badges:"Badges rares", mq_crown:"Couronne du Souverain", mq_crystals:"Cristaux mentaux", mq_votes:"Votes d'adoubement", mq_chests:"Coffres légendaires", mq_chieftain:"Grand Chef", mq_atoll:"Atoll au trésor",
+      stat1_num:"100K+", stat1_label:"Navigateurs à bord", stat2_num:"500K+", stat2_label:"Récompenses distribuées", stat3_num:"100%", stat3_label:"Équité On-Chain",
+      fin_h2:"La marée monte.", fin_p:"L'archipel a allumé son phare. Votre navire attend sur le rivage. Une seule question demeure — quand prenez-vous le large ?", fin_cta1:"Prendre le large →", fin_cta2:"Explorer les docs",
+      foot_p:"L'archipel de la croissance. Naviguez chaque jour, grandissez sans fin, et laissez l'océan vous récompenser — de chaque rivage, et on-chain.",
+      foot_c1:"L'Univers", foot_c2:"Ressources", foot_c3:"Communauté", foot_whitepaper:"Livre blanc", foot_docs:"Docs", foot_launch:"Lancer l'app", foot_c4:"Contact", foot_support:"Support", foot_business:"Partenariats",
+      foot_copy:"© 2026 LevelUp Land. L'archipel de la croissance.", foot_terms:"Conditions", foot_privacy:"Confidentialité"
+    },
+    de: {
+      nav_world:"Welt", nav_rewards:"Belohnungen", nav_docs:"Doku", nav_cta:"Lossegeln →",
+      hero_eyebrow:"Das Archipel des Wachstums",
+      hero_lede:"Jeden Tag, den du segelst, erinnern sich die Inseln. Wachse mit den Gezeiten, und der Ozean zahlt es dir zurück — mit Belohnungen von jeder Küste und Ruhm, der on-chain errungen wird.",
+      hero_cta1:"Die Reise beginnen →", hero_cta2:"Whitepaper lesen", scroll:"Scrollen",
+      man_kicker:"Warum es uns gibt",
+      man_h2:'Die meisten Menschen betrachten das Meer vom Ufer aus. <span class="dim">Wir bauen die Schiffe, kartieren die Inseln und belohnen jeden, der mutig genug ist, in See zu stechen.</span>',
+      pil_h2:"Vier Strömungen.<br>Eine Reise.",
+      pil_p:"Eine lebendige Welt, in der tägliche Beharrlichkeit, echte Belohnungen, Community-Drops und On-Chain-Wettkampf zu einer einzigen Strömung des Wachstums zusammenfließen.",
+      p1_en:"Die Reise", p1_p:"Zeichne deinen Kurs über acht Inseln. Jeder Tag auf See bringt dich voran — und der Horizont steigt immer weiter.",
+      p2_en:"Die Prüfung", p2_p:"Tritt ein in den Strudel. On-chain, nachweislich fair, gnadenlos und mitreißend — wo die Kühnen gekrönt werden und die Gefallenen die Ära dennoch prägen.",
+      p3_en:"Das Kopfgeld", p3_p:"Kopfgelder von jedem Projekt auf der Karte. Erfülle sie, und sowohl dein Schatz als auch dein Rang stechen gemeinsam in See.",
+      p4_en:"Die Ziehung", p4_p:"Community-Drops schwemmen von Partnern aus der ganzen Karte herein. Erledige ein paar Social-Quests, nimm an der Ziehung teil — und lass die Flut entscheiden, wer den Schatz bekommt.",
+      rew_kicker:"Belohnungen von jeder Küste", rew_h2:"Beute wird angespült<br>mit jeder Flut.",
+      mq_airdrops:"Partner-Airdrops", mq_gameloot:"Spielbeute", mq_usdt:"USDT-Preise", mq_treasure:"Täglicher Schatz", mq_epoch:"Ära-Ruhm", mq_souls:"Kampfseelen", mq_points:"Wachstumspunkte", mq_badges:"Seltene Abzeichen", mq_crown:"Krone des Souveräns", mq_crystals:"Geisteskristalle", mq_votes:"Unterstützungsstimmen", mq_chests:"Legendäre Truhen", mq_chieftain:"Großhäuptling", mq_atoll:"Schatz-Atoll",
+      stat1_num:"100K+", stat1_label:"Seefahrer an Bord", stat2_num:"500K+", stat2_label:"Ausgeschüttete Belohnungen", stat3_num:"100%", stat3_label:"On-Chain-Fair",
+      fin_h2:"Die Flut steigt.", fin_p:"Das Archipel hat sein Leuchtfeuer entzündet. Dein Schiff wartet am Ufer. Bleibt nur eine Frage — wann stichst du in See?", fin_cta1:"Jetzt lossegeln →", fin_cta2:"Doku erkunden",
+      foot_p:"Das Archipel des Wachstums. Segle täglich, wachse endlos und lass dich vom Ozean belohnen — von jeder Küste und on-chain.",
+      foot_c1:"Welt", foot_c2:"Ressourcen", foot_c3:"Community", foot_whitepaper:"Whitepaper", foot_docs:"Doku", foot_launch:"App starten", foot_c4:"Kontakt", foot_support:"Support", foot_business:"Business",
+      foot_copy:"© 2026 LevelUp Land. Das Archipel des Wachstums.", foot_terms:"AGB", foot_privacy:"Datenschutz"
+    }
+  };
+
+  const codes = ['en','zh-TW','vi','ja','id','fr','de'];
+  const apply = function (l) {
+    const d = I18N[l] || I18N.en;
+    document.documentElement.lang = (l === 'zh-TW') ? 'zh-Hant' : l;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { const v = d[el.dataset.i18n]; if (v != null) el.textContent = v; });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { const v = d[el.dataset.i18nHtml]; if (v != null) el.innerHTML = v; });
+    try { localStorage.setItem('ll_lang', l); } catch (e) {}
+    const menu = document.getElementById('langMenu');
+    if (menu) {
+      let label = l;
+      menu.querySelectorAll('li').forEach(function (li) {
+        const on = li.dataset.lang === l;
+        li.setAttribute('aria-selected', on ? 'true' : 'false');
+        if (on) label = li.textContent;
+      });
+      const cur = document.getElementById('langCurrent');
+      if (cur) cur.textContent = label;
+    }
+  };
+  let saved = null; try { saved = localStorage.getItem('ll_lang'); } catch (e) {}
+  const nl = (navigator.language || 'en');
+  const init = (saved && codes.indexOf(saved) >= 0) ? saved
+    : (/^zh/i.test(nl) ? 'zh-TW' : (codes.filter(function (c) { return c !== 'zh-TW'; }).find(function (c) { return nl.toLowerCase().indexOf(c) === 0; }) || 'en'));
+  apply(init);
+  const langSwitch = document.getElementById('langSwitch'),
+        langBtn = document.getElementById('langBtn'),
+        langMenu = document.getElementById('langMenu');
+  if (langSwitch && langBtn && langMenu) {
+    const openLang = function (o) { langSwitch.classList.toggle('open', o); langBtn.setAttribute('aria-expanded', String(o)); };
+    langBtn.addEventListener('click', function (e) { e.stopPropagation(); openLang(!langSwitch.classList.contains('open')); });
+    langMenu.querySelectorAll('li').forEach(function (li) {
+      li.addEventListener('click', function () { apply(li.dataset.lang); openLang(false); });
+    });
+    document.addEventListener('click', function (e) { if (!langSwitch.contains(e.target)) openLang(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') openLang(false); });
+  }
+
+  const navEl = document.getElementById('nav'), toggle = document.getElementById('navToggle');
+  if (navEl && toggle) {
+    const setOpen = function (o) { navEl.classList.toggle('menu-open', o); toggle.setAttribute('aria-expanded', String(o)); };
+    toggle.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!navEl.classList.contains('menu-open')); });
+    document.addEventListener('click', function (e) { if (navEl.classList.contains('menu-open') && !navEl.contains(e.target)) setOpen(false); });
+    document.querySelectorAll('#navMenu a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 860) setOpen(false); });
+  }
+})();
+</script>
+</body>
+</html>
