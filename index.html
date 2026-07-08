@@ -393,6 +393,55 @@
     .cursor, .cursor-dot { display: none; }
   }
 
+  /* ---- legal modal ---- */
+  .legal-overlay { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 1.5rem; background: rgba(3,5,8,0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; transition: opacity .25s; }
+  .legal-overlay[hidden] { display: none; }
+  .legal-overlay.open { opacity: 1; }
+  .legal-modal { position: relative; width: 100%; max-width: 620px; max-height: 82vh; overflow-y: auto; background: rgba(12,16,22,0.98); border: 1px solid rgba(255,255,255,0.1); border-radius: 22px; padding: 2.2rem clamp(1.4rem,4vw,2.4rem); box-shadow: 0 30px 80px rgba(0,0,0,0.6); transform: translateY(14px) scale(0.98); opacity: 0; transition: transform .28s cubic-bezier(0.2,0.8,0.2,1), opacity .28s; }
+  .legal-overlay.open .legal-modal { transform: none; opacity: 1; }
+  .legal-modal::-webkit-scrollbar { width: 8px; }
+  .legal-modal::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 8px; }
+  .legal-close { position: absolute; top: 1rem; right: 1rem; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: var(--muted); cursor: pointer; transition: color .2s, background .2s; }
+  .legal-close:hover { color: var(--fg); background: rgba(255,255,255,0.08); }
+  .legal-close svg { width: 16px; height: 16px; }
+  .legal-title { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; margin: 0 0 1.4rem; padding-right: 2.4rem; }
+  .legal-updated { color: var(--faint, #6b7b82); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 1rem; }
+  .legal-lead { color: rgba(238,246,248,0.8); font-size: 0.92rem; line-height: 1.75; margin: 0; }
+  .legal-body h3 { font-family: var(--font-display); font-weight: 600; font-size: 0.98rem; color: var(--cyan); margin: 1.7rem 0 0.5rem; }
+  .legal-body p { color: rgba(238,246,248,0.74); font-size: 0.9rem; line-height: 1.75; margin: 0.55rem 0 0; }
+  .legal-body ul { margin: 0.6rem 0 0; padding-left: 1.15rem; }
+  .legal-body li { color: rgba(238,246,248,0.74); font-size: 0.9rem; line-height: 1.7; margin: 0.35rem 0; padding-left: 0.15rem; }
+  .legal-body li::marker { color: var(--cyan); }
+  .legal-body a { color: var(--cyan); }
+  body.modal-open { overflow: hidden; cursor: auto; }
+  body.modal-open .cursor, body.modal-open .cursor-dot { display: none; }
+
+  /* ---- cookie consent ---- */
+  .cookie-bar {
+    position: fixed; z-index: 90; left: 50%; bottom: 1.25rem; transform: translateX(-50%) translateY(20px);
+    width: calc(100% - 2rem); max-width: 720px;
+    display: flex; align-items: center; gap: 1rem 1.25rem; flex-wrap: wrap; justify-content: space-between;
+    padding: 1rem 1.25rem;
+    background: rgba(12,16,22,0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+    opacity: 0; pointer-events: none; transition: opacity .35s ease, transform .35s cubic-bezier(0.2,0.8,0.2,1);
+  }
+  .cookie-bar[hidden] { display: none; }
+  .cookie-bar.show { opacity: 1; transform: translateX(-50%); pointer-events: auto; }
+  .cookie-text { flex: 1 1 260px; margin: 0; color: rgba(238,246,248,0.8); font-size: 0.85rem; line-height: 1.6; }
+  .cookie-actions { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+  .cookie-link { color: var(--muted); font-size: 0.8rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .cookie-link:hover { color: var(--cyan); }
+  .cookie-btn { font-family: var(--font-display); font-weight: 600; font-size: 0.78rem; white-space: nowrap; padding: 0.55rem 1.2rem; border-radius: 999px; border: none; cursor: pointer; color: #04222b; background: linear-gradient(120deg, var(--cyan), var(--cyan-soft)); transition: transform .2s, box-shadow .2s; }
+  .cookie-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(36,208,250,0.4); }
+  .cookie-btn.ghost { color: var(--fg); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14); }
+  .cookie-btn.ghost:hover { background: rgba(255,255,255,0.09); box-shadow: none; }
+  @media (max-width: 560px) {
+    .cookie-actions { width: 100%; justify-content: flex-end; }
+    .cookie-btn { flex: 1; }
+  }
+
   /* ---- keyframes ---- */
   @keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
   @keyframes fade { to { opacity: 1; } }
@@ -618,11 +667,30 @@
   <div class="foot-bottom">
     <span data-i18n="foot_copy">© 2026 LevelUp Land. The Archipelago of Growth.</span>
     <div class="foot-legal">
-      <a href="#top" data-i18n="foot_terms">Terms</a>
-      <a href="#top" data-i18n="foot_privacy">Privacy</a>
+      <a href="#" data-legal="terms" data-i18n="foot_terms">Terms</a>
+      <a href="#" data-legal="privacy" data-i18n="foot_privacy">Privacy</a>
     </div>
   </div>
 </footer>
+
+<div class="legal-overlay" id="legalModal" hidden>
+  <div class="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+    <button class="legal-close" id="legalClose" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h2 class="legal-title" id="legalTitle"></h2>
+    <div class="legal-body" id="legalBody"></div>
+  </div>
+</div>
+
+<div class="cookie-bar" id="cookieBar" hidden>
+  <p class="cookie-text" data-i18n="cookie_text">We use cookies to keep you signed in, remember your language, and improve the Platform.</p>
+  <div class="cookie-actions">
+    <a class="cookie-link" href="#" data-legal="privacy" data-i18n="cookie_privacy">Privacy Policy</a>
+    <button class="cookie-btn ghost" id="cookieDecline" type="button" data-i18n="cookie_decline">Decline</button>
+    <button class="cookie-btn" id="cookieAccept" type="button" data-i18n="cookie_accept">Accept</button>
+  </div>
+</div>
 
 <script>
 /* ============ WebGL fluid ocean shader ============ */
@@ -801,7 +869,8 @@
       fin_h2:"The tide is rising.", fin_p:"The archipelago has lit its beacon. Your ship waits at the shore. The only question left — when do you set sail?", fin_cta1:"Set Sail Now →", fin_cta2:"Explore the Docs",
       foot_p:"The archipelago of growth. Sail daily, grow endlessly, and let the ocean reward you — from every shore, and on-chain.",
       foot_c1:"The World", foot_c2:"Resources", foot_c3:"Community", foot_whitepaper:"Whitepaper", foot_docs:"Docs", foot_launch:"Launch App", foot_c4:"Contact", foot_support:"Support", foot_business:"Business",
-      foot_copy:"© 2026 LevelUp Land. The Archipelago of Growth.", foot_terms:"Terms", foot_privacy:"Privacy"
+      foot_copy:"© 2026 LevelUp Land. The Archipelago of Growth.", foot_terms:"Terms", foot_privacy:"Privacy",
+      cookie_text:"We use cookies to keep you signed in, remember your language, and improve the Platform.", cookie_accept:"Accept", cookie_decline:"Decline", cookie_privacy:"Privacy Policy"
     },
     "zh-TW": {
       nav_world:"世界", nav_rewards:"獎勵", nav_docs:"文件", nav_cta:"啟航 →",
@@ -822,7 +891,8 @@
       fin_h2:"潮水正在上漲", fin_p:"群島已點亮燈塔。你的船就停在岸邊。只剩一個問題 —— 你何時啟航？", fin_cta1:"立即啟航 →", fin_cta2:"瀏覽文件",
       foot_p:"成長者的群島。每日啟航，無盡成長，讓海洋回報你 —— 來自每一片海岸，也來自鏈上。",
       foot_c1:"世界", foot_c2:"資源", foot_c3:"社群", foot_whitepaper:"白皮書", foot_docs:"文件", foot_launch:"啟動應用", foot_c4:"聯絡", foot_support:"支援", foot_business:"商務合作",
-      foot_copy:"© 2026 LevelUp Land. 成長者的群島。", foot_terms:"條款", foot_privacy:"隱私"
+      foot_copy:"© 2026 LevelUp Land. 成長者的群島。", foot_terms:"條款", foot_privacy:"隱私",
+      cookie_text:"我們使用 Cookie 以保持登入狀態、記住你的語言偏好並改善平台體驗。", cookie_accept:"接受", cookie_decline:"拒絕", cookie_privacy:"隱私政策"
     },
     vi: {
       nav_world:"Thế Giới", nav_rewards:"Phần Thưởng", nav_docs:"Tài Liệu", nav_cta:"Ra Khơi →",
@@ -843,7 +913,8 @@
       fin_h2:"Thủy triều đang dâng.", fin_p:"Quần đảo đã thắp lên ngọn hải đăng. Con tàu của bạn đang đợi bên bờ. Chỉ còn một câu hỏi — khi nào bạn ra khơi?", fin_cta1:"Ra Khơi Ngay →", fin_cta2:"Khám Phá Tài Liệu",
       foot_p:"Quần đảo của sự trưởng thành. Ra khơi mỗi ngày, trưởng thành không ngừng, và để đại dương đền đáp bạn — từ mọi bến bờ, và trên chuỗi.",
       foot_c1:"Thế Giới", foot_c2:"Tài Nguyên", foot_c3:"Cộng Đồng", foot_whitepaper:"Sách Trắng", foot_docs:"Tài Liệu", foot_launch:"Mở Ứng Dụng", foot_c4:"Liên Hệ", foot_support:"Hỗ trợ", foot_business:"Hợp tác",
-      foot_copy:"© 2026 LevelUp Land. Quần đảo của sự trưởng thành.", foot_terms:"Điều Khoản", foot_privacy:"Bảo Mật"
+      foot_copy:"© 2026 LevelUp Land. Quần đảo của sự trưởng thành.", foot_terms:"Điều Khoản", foot_privacy:"Bảo Mật",
+      cookie_text:"Chúng tôi sử dụng cookie để giữ bạn đăng nhập, ghi nhớ ngôn ngữ và cải thiện Nền tảng.", cookie_accept:"Chấp nhận", cookie_decline:"Từ chối", cookie_privacy:"Chính sách Bảo mật"
     },
     ja: {
       nav_world:"ワールド", nav_rewards:"報酬", nav_docs:"ドキュメント", nav_cta:"航海に出る →",
@@ -864,7 +935,8 @@
       fin_h2:"潮が満ちてくる。", fin_p:"群島は灯台を灯した。あなたの船は岸で待っている。残された問いはただ一つ —— いつ航海に出るのか？", fin_cta1:"今すぐ航海へ →", fin_cta2:"ドキュメントを見る",
       foot_p:"成長の群島。毎日航海し、限りなく成長し、海に報いてもらおう —— あらゆる岸辺から、そしてオンチェーンで。",
       foot_c1:"ワールド", foot_c2:"リソース", foot_c3:"コミュニティ", foot_whitepaper:"ホワイトペーパー", foot_docs:"ドキュメント", foot_launch:"アプリを開く", foot_c4:"お問い合わせ", foot_support:"サポート", foot_business:"ビジネス",
-      foot_copy:"© 2026 LevelUp Land. 成長の群島。", foot_terms:"利用規約", foot_privacy:"プライバシー"
+      foot_copy:"© 2026 LevelUp Land. 成長の群島。", foot_terms:"利用規約", foot_privacy:"プライバシー",
+      cookie_text:"当サイトでは、ログイン状態の保持、言語設定の記憶、プラットフォーム改善のために Cookie を使用します。", cookie_accept:"同意する", cookie_decline:"拒否する", cookie_privacy:"プライバシーポリシー"
     },
     id: {
       nav_world:"Dunia", nav_rewards:"Hadiah", nav_docs:"Dokumen", nav_cta:"Berlayar →",
@@ -885,7 +957,8 @@
       fin_h2:"Air pasang mulai naik.", fin_p:"Kepulauan telah menyalakan mercusuarnya. Kapalmu menunggu di pantai. Tinggal satu pertanyaan — kapan kamu berlayar?", fin_cta1:"Berlayar Sekarang →", fin_cta2:"Jelajahi Dokumen",
       foot_p:"Kepulauan pertumbuhan. Berlayar setiap hari, bertumbuh tanpa henti, dan biarkan samudra membalasmu — dari setiap pesisir, dan on-chain.",
       foot_c1:"Dunia", foot_c2:"Sumber Daya", foot_c3:"Komunitas", foot_whitepaper:"Whitepaper", foot_docs:"Dokumen", foot_launch:"Buka Aplikasi", foot_c4:"Kontak", foot_support:"Dukungan", foot_business:"Bisnis",
-      foot_copy:"© 2026 LevelUp Land. Kepulauan Pertumbuhan.", foot_terms:"Ketentuan", foot_privacy:"Privasi"
+      foot_copy:"© 2026 LevelUp Land. Kepulauan Pertumbuhan.", foot_terms:"Ketentuan", foot_privacy:"Privasi",
+      cookie_text:"Kami menggunakan cookie untuk menjaga Anda tetap masuk, mengingat bahasa Anda, dan meningkatkan Platform.", cookie_accept:"Terima", cookie_decline:"Tolak", cookie_privacy:"Kebijakan Privasi"
     },
     fr: {
       nav_world:"L'Univers", nav_rewards:"Récompenses", nav_docs:"Docs", nav_cta:"Prendre le large →",
@@ -906,7 +979,8 @@
       fin_h2:"La marée monte.", fin_p:"L'archipel a allumé son phare. Votre navire attend sur le rivage. Une seule question demeure — quand prenez-vous le large ?", fin_cta1:"Prendre le large →", fin_cta2:"Explorer les docs",
       foot_p:"L'archipel de la croissance. Naviguez chaque jour, grandissez sans fin, et laissez l'océan vous récompenser — de chaque rivage, et on-chain.",
       foot_c1:"L'Univers", foot_c2:"Ressources", foot_c3:"Communauté", foot_whitepaper:"Livre blanc", foot_docs:"Docs", foot_launch:"Lancer l'app", foot_c4:"Contact", foot_support:"Support", foot_business:"Partenariats",
-      foot_copy:"© 2026 LevelUp Land. L'archipel de la croissance.", foot_terms:"Conditions", foot_privacy:"Confidentialité"
+      foot_copy:"© 2026 LevelUp Land. L'archipel de la croissance.", foot_terms:"Conditions", foot_privacy:"Confidentialité",
+      cookie_text:"Nous utilisons des cookies pour vous garder connecté, mémoriser votre langue et améliorer la plateforme.", cookie_accept:"Accepter", cookie_decline:"Refuser", cookie_privacy:"Politique de confidentialité"
     },
     de: {
       nav_world:"Welt", nav_rewards:"Belohnungen", nav_docs:"Doku", nav_cta:"Lossegeln →",
@@ -927,7 +1001,8 @@
       fin_h2:"Die Flut steigt.", fin_p:"Das Archipel hat sein Leuchtfeuer entzündet. Dein Schiff wartet am Ufer. Bleibt nur eine Frage — wann stichst du in See?", fin_cta1:"Jetzt lossegeln →", fin_cta2:"Doku erkunden",
       foot_p:"Das Archipel des Wachstums. Segle täglich, wachse endlos und lass dich vom Ozean belohnen — von jeder Küste und on-chain.",
       foot_c1:"Welt", foot_c2:"Ressourcen", foot_c3:"Community", foot_whitepaper:"Whitepaper", foot_docs:"Doku", foot_launch:"App starten", foot_c4:"Kontakt", foot_support:"Support", foot_business:"Business",
-      foot_copy:"© 2026 LevelUp Land. Das Archipel des Wachstums.", foot_terms:"AGB", foot_privacy:"Datenschutz"
+      foot_copy:"© 2026 LevelUp Land. Das Archipel des Wachstums.", foot_terms:"AGB", foot_privacy:"Datenschutz",
+      cookie_text:"Wir verwenden Cookies, um dich angemeldet zu halten, deine Sprache zu speichern und die Plattform zu verbessern.", cookie_accept:"Akzeptieren", cookie_decline:"Ablehnen", cookie_privacy:"Datenschutzrichtlinie"
     }
   };
 
@@ -975,6 +1050,150 @@
     document.addEventListener('click', function (e) { if (navEl.classList.contains('menu-open') && !navEl.contains(e.target)) setOpen(false); });
     document.querySelectorAll('#navMenu a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
     window.addEventListener('resize', function () { if (window.innerWidth > 860) setOpen(false); });
+  }
+})();
+
+/* ============ legal modal (Terms / Privacy) ============ */
+(function () {
+  const overlay = document.getElementById('legalModal');
+  if (!overlay) return;
+  const titleEl = document.getElementById('legalTitle');
+  const bodyEl = document.getElementById('legalBody');
+  const closeBtn = document.getElementById('legalClose');
+  const DOCS = {
+    terms: {
+      title: 'Terms of Service',
+      html: `
+        <p class="legal-updated">Last Updated: July 9, 2026</p>
+        <p class="legal-lead">These Terms of Service ("Terms") govern your access to and use of the LevelUp Land website, applications, smart contracts, and related services (together, the "Platform"). By creating an account, connecting a wallet, or otherwise accessing or using the Platform, you agree to be bound by these Terms. If you do not agree, do not use the Platform.</p>
+        <h3>1. Definitions</h3>
+        <ul>
+          <li><strong>"LevelUp Land", "we", "us", "our"</strong> — the operator of the Platform.</li>
+          <li><strong>"User", "you"</strong> — any person who accesses or uses the Platform.</li>
+          <li><strong>"Project Owner" or "Partner"</strong> — a third party that publishes quests, campaigns, giveaways, or rewards on the Platform.</li>
+          <li><strong>"Quest"</strong> — a task or set of tasks made available on the Platform.</li>
+          <li><strong>"Rewards"</strong> — points, tokens, digital assets, NFTs, or other benefits distributed through the Platform.</li>
+          <li><strong>"Arena"</strong> — on-chain competition features operated through smart contracts.</li>
+        </ul>
+        <h3>2. Eligibility</h3>
+        <p>You must be at least 18 years old, or the age of majority in your jurisdiction, and legally able to enter into a binding contract. You must not be located in, or a resident of, any jurisdiction where use of the Platform or participation in on-chain activities is prohibited or restricted by applicable law, sanctions, or export controls. You are solely responsible for ensuring that your use complies with the laws that apply to you.</p>
+        <h3>3. Accounts and Registration</h3>
+        <p>Certain features require an account, which you may create through supported third-party authentication providers. You agree to provide accurate information and keep it current. You are responsible for maintaining the confidentiality of your credentials and any connected wallet, and for all activity that occurs under your account. Notify us promptly of any unauthorized access or use.</p>
+        <h3>4. The Platform and Our Role</h3>
+        <p>LevelUp Land provides infrastructure that connects Users with Project Owners across four core experiences: <strong>Level</strong> (a daily growth journey), <strong>Quest</strong> (partner bounties and tasks), <strong>Arena</strong> (on-chain competition), and <strong>Giveaway</strong> (community reward draws). Quest content, task requirements, eligibility criteria, and rewards are created, defined, funded, and distributed solely by Project Owners. LevelUp Land acts as a facilitator and does not create, endorse, verify, or guarantee any third-party content or reward unless expressly stated in writing.</p>
+        <h3>5. Quests, Points, and Rewards</h3>
+        <p>Participation in Quests and the earning of points, levels, or Rewards is subject to the specific rules of each Quest or campaign. Points and in-platform progress have no monetary value, are not redeemable for cash, and may be adjusted, expired, or reset where reasonably necessary to maintain platform integrity or correct errors. Reward eligibility may require identity or wallet verification. We may withhold, reverse, or forfeit Rewards obtained through fraud, automation, multiple accounts, or any other violation of these Terms.</p>
+        <h3>6. On-Chain Activities and Digital Assets</h3>
+        <p>Certain features, including Arena, operate on public blockchains and involve digital assets such as stablecoins and NFTs. You acknowledge and agree that:</p>
+        <ul>
+          <li>Blockchain transactions are irreversible and are settled by smart contracts that neither you nor LevelUp Land can alter once executed;</li>
+          <li>Outcomes of Arena rounds are determined by verifiable randomness and are final;</li>
+          <li>You are solely responsible for your wallet, private keys, network fees, and for reviewing every transaction before you confirm it;</li>
+          <li>Digital assets are volatile and may lose value; you participate only with assets you can afford to commit;</li>
+          <li>LevelUp Land is not a custodian, exchange, broker, or financial adviser, and provides no investment, legal, or tax advice.</li>
+        </ul>
+        <h3>7. Prohibited Conduct</h3>
+        <p>You agree not to: (a) use bots, scripts, or automation to complete tasks or manipulate Rewards; (b) create or operate multiple, fake, or fraudulent accounts; (c) exploit bugs or interfere with the security, integrity, or operation of the Platform; (d) infringe the rights of others or upload unlawful, harmful, or infringing content; (e) engage in money laundering, sanctions evasion, or any illegal activity; or (f) misrepresent your identity or eligibility. Violations may result in forfeiture of Rewards and suspension or termination of your account.</p>
+        <h3>8. Intellectual Property</h3>
+        <p>The Platform, including its design, text, graphics, logos, and software, is owned by LevelUp Land or its licensors and is protected by intellectual-property laws. We grant you a limited, non-exclusive, non-transferable, revocable license to access and use the Platform for its intended purpose. You may not copy, modify, distribute, sell, or create derivative works without our prior written permission. Trademarks and content of Project Owners remain the property of their respective owners.</p>
+        <h3>9. Third-Party Services and Links</h3>
+        <p>The Platform may link to or integrate third-party services, websites, wallets, and Project Owner campaigns. We do not control and are not responsible for third-party content, products, availability, or practices. Your interactions with any third party are solely between you and that party and may be governed by separate terms.</p>
+        <h3>10. Disclaimers</h3>
+        <p>The Platform is provided on an "as is" and "as available" basis, without warranties of any kind, whether express or implied, including merchantability, fitness for a particular purpose, title, non-infringement, and uninterrupted or error-free operation. We do not warrant the accuracy, legality, or quality of any Quest, task, or Reward, or that any specific Reward will be delivered. Your use of the Platform is at your own risk.</p>
+        <h3>11. Limitation of Liability</h3>
+        <p>To the maximum extent permitted by law, LevelUp Land and its affiliates will not be liable for any indirect, incidental, special, consequential, or punitive damages, or for any loss of profits, revenue, data, goodwill, or digital assets, arising out of or relating to your use of the Platform. Our aggregate liability for any claim will not exceed the greater of the total amounts you paid to LevelUp Land in the ninety (90) days preceding the claim, or fifty US dollars (USD 50).</p>
+        <h3>12. Indemnification</h3>
+        <p>You agree to indemnify and hold harmless LevelUp Land, its affiliates, and their respective personnel from any claims, damages, losses, liabilities, and expenses (including reasonable legal fees) arising from your use of the Platform, your violation of these Terms, or your infringement of any right of another party.</p>
+        <h3>13. Suspension and Termination</h3>
+        <p>We may suspend or terminate your access at any time, with or without notice, if we reasonably believe you have violated these Terms or applicable law, or to protect the Platform or other Users. You may stop using the Platform at any time. Provisions that by their nature should survive termination will survive.</p>
+        <h3>14. Changes to the Platform and These Terms</h3>
+        <p>We may modify, suspend, or discontinue any part of the Platform, and may update these Terms from time to time. Material changes will be indicated by updating the "Last Updated" date above. Your continued use of the Platform after changes take effect constitutes acceptance of the revised Terms.</p>
+        <h3>15. Governing Law and Disputes</h3>
+        <p>These Terms are governed by the laws of the jurisdiction in which the operator of LevelUp Land is established, without regard to conflict-of-law principles. You agree to first attempt to resolve any dispute informally by contacting us. Where permitted by law, disputes will be resolved on an individual basis and not as part of any class or representative proceeding.</p>
+        <h3>16. Miscellaneous</h3>
+        <p>If any provision of these Terms is found unenforceable, the remaining provisions remain in full effect. Our failure to enforce a provision is not a waiver of it. These Terms constitute the entire agreement between you and LevelUp Land regarding the Platform and supersede prior agreements on the subject.</p>
+        <h3>17. Contact</h3>
+        <p>Questions about these Terms may be sent to <a href="mailto:support@levelup.land">support@levelup.land</a> or submitted through our support channel.</p>
+      `
+    },
+    privacy: {
+      title: 'Privacy Policy',
+      html: `
+        <p class="legal-updated">Last Updated: July 9, 2026</p>
+        <p class="legal-lead">This Privacy Policy explains how LevelUp Land ("we", "us", "our") collects, uses, discloses, and protects information when you use our website, applications, and services (the "Platform"). By using the Platform, you consent to the practices described in this Policy.</p>
+        <h3>1. Information We Collect</h3>
+        <ul>
+          <li><strong>Account information</strong> — display name, email address, profile picture, and identifiers provided through third-party authentication providers (for example, Google or X).</li>
+          <li><strong>Wallet and on-chain data</strong> — public wallet addresses you connect, transaction hashes, and activity publicly recorded on the blockchains you interact with.</li>
+          <li><strong>Participation data</strong> — quests joined, tasks completed, points, levels, check-ins, and Rewards.</li>
+          <li><strong>Technical and usage data</strong> — IP address, device and browser type, language, pages viewed, referring URLs, and timestamps.</li>
+          <li><strong>Communications</strong> — information you provide when you contact support or submit a form.</li>
+        </ul>
+        <h3>2. How We Collect Information</h3>
+        <p>We collect information (a) directly from you when you register, connect a wallet, complete tasks, or contact us; (b) automatically through cookies and similar technologies as you use the Platform; and (c) from third parties such as authentication providers, Project Owners, and public blockchains.</p>
+        <h3>3. How We Use Your Information</h3>
+        <p>We use information to create and manage your account; operate the Level, Quest, Arena, and Giveaway features; verify eligibility and distribute Rewards; personalize and improve the Platform; detect, prevent, and investigate fraud, abuse, and security incidents; communicate with you; and comply with legal obligations.</p>
+        <h3>4. Cookies and Tracking</h3>
+        <p>We use cookies, local storage, and similar technologies to keep you signed in, remember preferences such as language, measure usage, and improve performance. You can control cookies through your browser settings, although some features may not function properly without them.</p>
+        <h3>5. How We Share Information</h3>
+        <p>We do not sell your personal information. We may share information with: service providers who process data on our behalf under confidentiality obligations; Project Owners, to the extent necessary to verify participation and deliver their Rewards; other Users, where information is inherently public (such as a public wallet address or on-chain activity); and authorities or other parties where required by law or to protect rights, safety, and platform integrity, including in connection with a corporate transaction such as a merger or acquisition.</p>
+        <h3>6. Data Retention</h3>
+        <p>We retain personal information for as long as your account is active or as needed to provide the Platform, comply with legal obligations, resolve disputes, and enforce our agreements. Data recorded on public blockchains is outside our control and cannot be deleted or altered.</p>
+        <h3>7. Data Security</h3>
+        <p>We implement reasonable technical and organizational measures designed to protect your information. However, no method of transmission or storage is completely secure, and we cannot guarantee absolute security.</p>
+        <h3>8. International Transfers</h3>
+        <p>Your information may be processed and stored in countries other than your own, which may have different data-protection laws. Where required, we take steps to ensure appropriate safeguards for such transfers.</p>
+        <h3>9. Your Rights</h3>
+        <p>Depending on your jurisdiction, you may have the right to access, correct, delete, or port your personal information, to object to or restrict certain processing, and to withdraw consent. To exercise these rights, contact us using the details below. We may need to verify your identity before responding.</p>
+        <h3>10. Children's Privacy</h3>
+        <p>The Platform is not directed to individuals under 18, and we do not knowingly collect personal information from them. If you believe a minor has provided us with information, please contact us so we can remove it.</p>
+        <h3>11. Third-Party Services</h3>
+        <p>Quests, Rewards, and links may direct you to services operated by Project Owners or other third parties with their own privacy practices. We are not responsible for the privacy practices of those parties, and we encourage you to review their policies.</p>
+        <h3>12. Changes to This Policy</h3>
+        <p>We may update this Privacy Policy from time to time. Material changes will be indicated by updating the "Last Updated" date above, and where appropriate we will provide additional notice.</p>
+        <h3>13. Contact</h3>
+        <p>For questions or requests regarding this Privacy Policy, contact us at <a href="mailto:support@levelup.land">support@levelup.land</a>.</p>
+      `
+    }
+  };
+  const open = function (type) {
+    const d = DOCS[type]; if (!d) return;
+    titleEl.textContent = d.title;
+    bodyEl.innerHTML = d.html;
+    overlay.hidden = false;
+    document.body.classList.add('modal-open');
+    setTimeout(function () { overlay.classList.add('open'); }, 10);
+  };
+  const close = function () {
+    overlay.classList.remove('open');
+    document.body.classList.remove('modal-open');
+    setTimeout(function () { overlay.hidden = true; }, 280);
+  };
+  document.querySelectorAll('[data-legal]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); open(a.dataset.legal); });
+  });
+  closeBtn.addEventListener('click', close);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !overlay.hidden) close(); });
+  bodyEl.parentElement.scrollTop = 0;
+})();
+
+/* ============ cookie consent ============ */
+(function () {
+  const bar = document.getElementById('cookieBar');
+  if (!bar) return;
+  let choice = null;
+  try { choice = localStorage.getItem('ll_cookie'); } catch (e) {}
+  const dismiss = function (value) {
+    try { localStorage.setItem('ll_cookie', value); } catch (e) {}
+    bar.classList.remove('show');
+    setTimeout(function () { bar.hidden = true; }, 400);
+  };
+  document.getElementById('cookieAccept').addEventListener('click', function () { dismiss('accepted'); });
+  document.getElementById('cookieDecline').addEventListener('click', function () { dismiss('declined'); });
+  if (!choice) {
+    bar.hidden = false;
+    setTimeout(function () { bar.classList.add('show'); }, 600);
   }
 })();
 </script>
