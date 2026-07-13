@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Announcements · LevelUp Land</title>
+<meta name="description" content="Official announcements from LevelUp Land — platform updates, events, and community news." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #05070a;
+    --fg: #eef6f8;
+    --muted: #8ea3ab;
+    --cyan: #24d0fa;
+    --cyan-soft: #8fe2fc;
+    --font-display: "Unbounded", sans-serif;
+    --font-body: "Montserrat", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: radial-gradient(120% 90% at 50% 0%, #0d2231, #05070a 70%) fixed var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    line-height: 1.75;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+  }
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 0.9rem clamp(1.25rem, 5vw, 4rem);
+    background: rgba(5,7,10,0.72);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--fg); }
+  .brand svg { height: 24px; width: auto; }
+  .brand b { font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; letter-spacing: 0.02em; white-space: nowrap; }
+  .brand em { font-style: normal; color: var(--cyan); }
+  .nav-right { display: flex; align-items: center; gap: 1.2rem; }
+  .nav-link { color: var(--muted); text-decoration: none; font-size: 0.87rem; transition: color 0.2s; white-space: nowrap; }
+  .nav-link:hover { color: var(--cyan); }
+  .lang-toggle { display: flex; border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; overflow: hidden; }
+  .lang-toggle button { background: none; border: none; color: var(--muted); font-family: var(--font-body); font-size: 0.78rem; font-weight: 600; padding: 0.32rem 0.85rem; cursor: pointer; transition: color 0.2s, background 0.2s; }
+  .lang-toggle button.on { background: rgba(36,208,250,0.16); color: var(--cyan); }
+  main { flex: 1; width: 100%; max-width: 820px; margin: 0 auto; padding: clamp(2.5rem, 7vh, 4.5rem) 1.4rem 5rem; }
+  h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem, 5vw, 2.5rem); line-height: 1.15; margin-bottom: 1.1rem; }
+  .lead { color: var(--muted); font-size: 0.95rem; margin-bottom: 2.4rem; }
+  .ann-card {
+    border: 1px solid rgba(255,255,255,0.09);
+    background: rgba(255,255,255,0.03);
+    border-radius: 18px;
+    padding: 1.6rem clamp(1.2rem, 3vw, 1.9rem);
+    margin-bottom: 1.4rem;
+    transition: border-color 0.25s, background 0.25s;
+  }
+  .ann-card:hover { border-color: rgba(36,208,250,0.35); background: rgba(255,255,255,0.045); }
+  .ann-date { color: var(--muted); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .ann-title { font-family: var(--font-display); font-weight: 600; font-size: 1.08rem; color: var(--cyan); margin-bottom: 0.7rem; }
+  .ann-body p { color: rgba(238,246,248,0.76); font-size: 0.92rem; margin: 0.45rem 0; }
+  .ann-body ul, .ann-body ol { margin: 0.45rem 0 0.45rem 1.25rem; }
+  .ann-body li { color: rgba(238,246,248,0.76); font-size: 0.92rem; margin: 0.3rem 0; }
+  .ann-body li::marker { color: var(--cyan); }
+  .ann-body a { color: var(--cyan); }
+  .ann-body strong { color: var(--fg); }
+  .ann-empty { color: var(--muted); text-align: center; padding: 4rem 0; }
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 1.8rem clamp(1.25rem, 5vw, 4rem);
+    display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap;
+    color: var(--muted); font-size: 0.8rem;
+  }
+  .foot-links a { color: var(--muted); text-decoration: none; margin-left: 1.3rem; transition: color 0.2s; }
+  .foot-links a:first-child { margin-left: 0; }
+  .foot-links a:hover { color: var(--cyan); }
+  @media (max-width: 560px) {
+    .brand b { display: none; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 602 743" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M476.259 392.918C476.322 393.052 476.431 393.159 476.565 393.222C476.7 393.284 476.852 393.297 476.995 393.26C477.138 393.222 477.264 393.135 477.35 393.015C477.437 392.895 477.478 392.748 477.468 392.6V144.046C477.466 143.759 477.403 143.476 477.284 143.216C477.166 142.956 476.993 142.724 476.779 142.537C476.565 142.35 476.314 142.212 476.043 142.132C475.772 142.051 475.487 142.031 475.208 142.072C399.636 152.577 332.627 185.142 273.417 233.02C256.163 246.984 241.478 262.434 229.36 279.369C229.154 279.659 229.035 280 229.016 280.355C228.997 280.71 229.079 281.062 229.252 281.372C229.426 281.682 229.683 281.936 229.995 282.106C230.307 282.275 230.661 282.353 231.015 282.33C249.065 281.056 271.857 278.828 289.779 281.247C302.555 282.945 316.572 285.81 331.831 289.842C332.089 289.91 332.325 290.041 332.519 290.224C332.713 290.407 332.858 290.636 332.94 290.89C333.022 291.143 333.04 291.413 332.991 291.675C332.941 291.937 332.827 292.182 332.659 292.389C321.729 305.886 311.744 319.744 302.703 333.963C249.606 417.387 209.655 506.128 182.851 600.185C182.594 601.103 182.04 601.911 181.276 602.486C180.511 603.06 179.577 603.37 178.617 603.368H2.16558C1.87587 603.368 1.58901 603.31 1.32214 603.197C1.05528 603.085 0.813857 602.919 0.611994 602.712C0.410132 602.504 0.25201 602.258 0.147047 601.988C0.0420836 601.718 -0.00758383 601.429 0.00093694 601.14C2.12316 516.909 19.1857 434.981 51.1887 355.355C97.3151 240.628 179.509 142.645 286.978 81.8754C316.71 65.0992 353.287 46.6041 389.959 34.7303C458.379 12.5319 528.136 0.955184 599.231 0.000185178C599.593 -0.00402656 599.952 0.063644 600.288 0.199337C600.624 0.335031 600.929 0.536038 601.187 0.790674C601.445 1.04531 601.649 1.34854 601.789 1.68278C601.928 2.01702 602 2.37559 602 2.7378V601.363C602 601.869 601.802 602.355 601.45 602.713C601.098 603.071 600.62 603.273 600.122 603.273H388.621C387.626 603.273 386.653 603.559 385.817 604.095C384.982 604.631 384.32 605.395 383.91 606.297L322.217 741.747C322.081 742.045 321.854 742.291 321.568 742.449C321.281 742.608 320.952 742.67 320.628 742.627C320.303 742.585 320.001 742.439 319.766 742.212C319.531 741.985 319.375 741.688 319.321 741.365C306.014 662.865 311.744 583.059 329.093 504.59C336.192 472.374 351.727 425.866 359.08 403.041C367.59 376.598 379.21 348.903 393.938 319.956C394.146 319.546 394.437 319.183 394.792 318.89C395.147 318.596 395.56 318.379 396.004 318.25C396.448 318.122 396.915 318.086 397.375 318.144C397.836 318.202 398.28 318.353 398.681 318.588C428.732 336.223 458.559 362.04 476.259 392.918Z" fill="#24D0FA"/>
+    </svg>
+    <b>LevelUp <em>Land</em></b>
+  </a>
+  <div class="nav-right">
+    <a class="nav-link" href="help.html" data-zh="幫助中心" data-en="Help Center">Help Center</a>
+    <a class="nav-link" href="index.html" data-zh="回首頁" data-en="Home">Home</a>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" data-set="zh">繁体中文</button>
+      <button type="button" data-set="en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <h1 data-zh="平台公告" data-en="Announcements">Announcements</h1>
+  <p class="lead" data-zh="來自 LevelUp Land 的官方公告——平台動態、活動資訊與社群消息。" data-en="Official announcements from LevelUp Land — platform updates, events, and community news.">Official announcements from LevelUp Land — platform updates, events, and community news.</p>
+  <div id="annList"></div>
+</main>
+
+<footer>
+  <span data-zh="© 2026 LevelUp Land. 成長者的群島。" data-en="© 2026 LevelUp Land. The Archipelago of Growth.">© 2026 LevelUp Land. The Archipelago of Growth.</span>
+  <div class="foot-links">
+    <a href="index.html" data-zh="回首頁" data-en="Home">Home</a>
+    <a href="https://docs.levelup.land" data-zh="文件" data-en="Docs">Docs</a>
+    <a href="https://levelup.land/home" data-zh="啟動應用" data-en="Launch App">Launch App</a>
+  </div>
+</footer>
+
+<script>
+/* 发布新公告：在数组最前面加一项即可（date 用 YYYY-MM-DD，zh/en 各写一份）。 */
+var ANNOUNCEMENTS = [
+  {
+    date: '2026-07-13',
+    title: {
+      zh: '官方渠道與防釣魚提醒',
+      en: 'Official Channels & Anti-Phishing Reminder'
+    },
+    html: {
+      zh: '<p>LevelUp Land 唯一官方網站為 <strong>levelup.land</strong>，官方社群渠道僅限：<a href="https://x.com/Level_Up_quest" target="_blank" rel="noopener">X（@Level_Up_quest）</a>、<a href="https://t.me/LEVELUP_DAO" target="_blank" rel="noopener">Telegram</a> 與 <a href="https://discord.gg/35RpYtTNuV" target="_blank" rel="noopener">Discord</a>。</p><p>其他任何自稱官方的網站、私訊或空投連結均為詐騙。<strong>官方人員絕不會索取你的私鑰或助記詞，也不會要求你轉帳、支付手續費以「解鎖」獎勵。</strong>如遇可疑情況，請立即透過官方支援渠道核實。</p>',
+      en: '<p>The only official website of LevelUp Land is <strong>levelup.land</strong>. Official community channels are limited to <a href="https://x.com/Level_Up_quest" target="_blank" rel="noopener">X (@Level_Up_quest)</a>, <a href="https://t.me/LEVELUP_DAO" target="_blank" rel="noopener">Telegram</a>, and <a href="https://discord.gg/35RpYtTNuV" target="_blank" rel="noopener">Discord</a>.</p><p>Any other website, direct message, or airdrop link claiming to be official is a scam. <strong>Official staff will never ask for your private key or seed phrase, and will never ask you to transfer funds or pay a fee to "unlock" a reward.</strong> If you encounter anything suspicious, verify immediately through official support channels.</p>'
+    }
+  },
+  {
+    date: '2026-07-13',
+    title: {
+      zh: 'LevelUp Land 官方網站正式上線',
+      en: 'The LevelUp Land Website Is Live'
+    },
+    html: {
+      zh: '<p>成長者的群島正式揚帆。官網已上線，四大板塊等你探索：</p><ul><li><strong>Level</strong> — 每日啟航的成長之旅；</li><li><strong>Arena</strong> — 鏈上可驗證的公平競技；</li><li><strong>Quest</strong> — 來自全圖項目的懸賞任務；</li><li><strong>Giveaway</strong> — 社群空投與抽獎。</li></ul><p>前往 <a href="https://levelup.land/home">啟動應用</a> 開始你的航程，或閱讀 <a href="https://docs.levelup.land" target="_blank" rel="noopener">文件</a> 了解更多。</p>',
+      en: '<p>The archipelago of growth has officially set sail. The website is live, with four realms waiting to be explored:</p><ul><li><strong>Level</strong> — a growth voyage that moves forward every day;</li><li><strong>Arena</strong> — provably fair, on-chain competition;</li><li><strong>Quest</strong> — bounties from projects across the map;</li><li><strong>Giveaway</strong> — community drops and draws.</li></ul><p>Head to the <a href="https://levelup.land/home">app</a> to begin your voyage, or read the <a href="https://docs.levelup.land" target="_blank" rel="noopener">docs</a> to learn more.</p>'
+    }
+  }
+];
+
+(function () {
+  var TITLES = { zh: '平台公告 · LevelUp Land', en: 'Announcements · LevelUp Land' };
+  var EMPTY = { zh: '暫無公告', en: 'No announcements yet' };
+  var list = document.getElementById('annList');
+  var render = function (l) {
+    if (!ANNOUNCEMENTS.length) {
+      list.innerHTML = '<p class="ann-empty">' + EMPTY[l] + '</p>';
+      return;
+    }
+    var items = ANNOUNCEMENTS.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+    list.innerHTML = items.map(function (a) {
+      return '<div class="ann-card">' +
+        '<div class="ann-date">' + a.date + '</div>' +
+        '<div class="ann-title">' + a.title[l] + '</div>' +
+        '<div class="ann-body">' + a.html[l] + '</div>' +
+      '</div>';
+    }).join('');
+  };
+  var saved = null; try { saved = localStorage.getItem('ll_lang'); } catch (e) {}
+  var setLang = function (l) {
+    document.documentElement.lang = l === 'zh' ? 'zh-Hant' : 'en';
+    document.title = TITLES[l];
+    document.querySelectorAll('[data-zh]').forEach(function (el) { el.textContent = l === 'zh' ? el.dataset.zh : el.dataset.en; });
+    document.querySelectorAll('.lang-toggle button').forEach(function (b) { b.classList.toggle('on', b.dataset.set === l); });
+    render(l);
+  };
+  document.querySelectorAll('.lang-toggle button').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.set); });
+  });
+  setLang(saved === 'zh-TW' ? 'zh' : 'en');
+})();
+</script>
+</body>
+</html>
