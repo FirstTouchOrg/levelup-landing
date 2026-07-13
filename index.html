@@ -344,7 +344,7 @@
   }
   .foot-grid {
     max-width: 1180px; margin: 0 auto;
-    display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr; gap: 2.5rem;
+    display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr 1fr; gap: 2.5rem;
   }
   .foot-brand .brand { margin-bottom: 1.1rem; }
   .foot-brand p { color: var(--muted); font-size: 0.9rem; max-width: 34ch; margin-bottom: 1.6rem; }
@@ -375,9 +375,6 @@
     display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
     color: var(--faint, #6b7b82); font-size: 0.8rem;
   }
-  .foot-bottom .foot-legal { display: flex; gap: 1.5rem; }
-  .foot-bottom a { color: var(--muted); text-decoration: none; }
-  .foot-bottom a:hover { color: var(--fg); }
   @media (max-width: 860px) {
     .foot-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem 2rem; }
     .foot-brand { grid-column: 1 / -1; }
@@ -409,7 +406,7 @@
   .legal-lead { color: rgba(238,246,248,0.8); font-size: 0.92rem; line-height: 1.75; margin: 0; }
   .legal-body h3 { font-family: var(--font-display); font-weight: 600; font-size: 0.98rem; color: var(--cyan); margin: 1.7rem 0 0.5rem; }
   .legal-body p { color: rgba(238,246,248,0.74); font-size: 0.9rem; line-height: 1.75; margin: 0.55rem 0 0; }
-  .legal-body ul { margin: 0.6rem 0 0; padding-left: 1.15rem; }
+  .legal-body ul, .legal-body ol { margin: 0.6rem 0 0; padding-left: 1.15rem; }
   .legal-body li { color: rgba(238,246,248,0.74); font-size: 0.9rem; line-height: 1.7; margin: 0.35rem 0; padding-left: 0.15rem; }
   .legal-body li::marker { color: var(--cyan); }
   .legal-body a { color: var(--cyan); }
@@ -651,6 +648,8 @@
       <a href="https://docs.levelup.land/whitepaper/" data-i18n="foot_whitepaper">Whitepaper</a>
       <a href="https://docs.levelup.land" data-i18n="foot_docs">Docs</a>
       <a href="https://levelup.land/home" data-i18n="foot_launch">Launch App</a>
+      <a href="help.html" data-i18n="foot_help">Help Center</a>
+      <a href="announcements.html" data-i18n="foot_news">Announcements</a>
     </div>
     <div class="foot-col">
       <h4 data-i18n="foot_c3">Community</h4>
@@ -663,13 +662,16 @@
       <a href="https://tally.so/r/A7LREl" target="_blank" rel="noopener" data-i18n="foot_support">Support</a>
       <a href="https://tally.so/r/dWxGBr" target="_blank" rel="noopener" data-i18n="foot_business">Business</a>
     </div>
+    <div class="foot-col">
+      <h4 data-i18n="foot_c5">Legal</h4>
+      <a href="#" data-legal="terms" data-i18n="foot_terms">Terms</a>
+      <a href="#" data-legal="privacy" data-i18n="foot_privacy">Privacy</a>
+      <a href="#" data-legal="risk" data-i18n="foot_risk">Risk Disclosure</a>
+      <a href="#" data-legal="cookies" data-i18n="foot_cookie">Cookie Policy</a>
+    </div>
   </div>
   <div class="foot-bottom">
     <span data-i18n="foot_copy">© 2026 LevelUp Land. The Archipelago of Growth.</span>
-    <div class="foot-legal">
-      <a href="#" data-legal="terms" data-i18n="foot_terms">Terms</a>
-      <a href="#" data-legal="privacy" data-i18n="foot_privacy">Privacy</a>
-    </div>
   </div>
 </footer>
 
@@ -868,7 +870,7 @@
       stat1_num:"100K+", stat1_label:"Voyagers Aboard", stat2_num:"500K+", stat2_label:"Rewards Distributed", stat3_num:"100%", stat3_label:"On-Chain Fair",
       fin_h2:"The tide is rising.", fin_p:"The archipelago has lit its beacon. Your ship waits at the shore. The only question left — when do you set sail?", fin_cta1:"Set Sail Now →", fin_cta2:"Explore the Docs",
       foot_p:"The archipelago of growth. Sail daily, grow endlessly, and let the ocean reward you — from every shore, and on-chain.",
-      foot_c1:"The World", foot_c2:"Resources", foot_c3:"Community", foot_whitepaper:"Whitepaper", foot_docs:"Docs", foot_launch:"Launch App", foot_c4:"Contact", foot_support:"Support", foot_business:"Business",
+      foot_c1:"The World", foot_c2:"Resources", foot_c3:"Community", foot_whitepaper:"Whitepaper", foot_docs:"Docs", foot_launch:"Launch App", foot_help:"Help Center", foot_news:"Announcements", foot_c4:"Contact", foot_support:"Support", foot_business:"Business", foot_c5:"Legal", foot_risk:"Risk Disclosure", foot_cookie:"Cookie Policy",
       foot_copy:"© 2026 LevelUp Land. The Archipelago of Growth.", foot_terms:"Terms", foot_privacy:"Privacy",
       cookie_text:"We use cookies to keep you signed in, remember your language, and improve the Platform.", cookie_accept:"Accept", cookie_decline:"Decline", cookie_privacy:"Privacy Policy"
     },
@@ -890,7 +892,7 @@
       stat1_num:"10萬+", stat1_label:"登船的航海者", stat2_num:"50萬+", stat2_label:"已發放獎勵", stat3_num:"100%", stat3_label:"鏈上公平",
       fin_h2:"潮水正在上漲", fin_p:"群島已點亮燈塔。你的船就停在岸邊。只剩一個問題 —— 你何時啟航？", fin_cta1:"立即啟航 →", fin_cta2:"瀏覽文件",
       foot_p:"成長者的群島。每日啟航，無盡成長，讓海洋回報你 —— 來自每一片海岸，也來自鏈上。",
-      foot_c1:"世界", foot_c2:"資源", foot_c3:"社群", foot_whitepaper:"白皮書", foot_docs:"文件", foot_launch:"啟動應用", foot_c4:"聯絡", foot_support:"支援", foot_business:"商務合作",
+      foot_c1:"世界", foot_c2:"資源", foot_c3:"社群", foot_whitepaper:"白皮書", foot_docs:"文件", foot_launch:"啟動應用", foot_help:"幫助中心", foot_news:"平台公告", foot_c4:"聯絡", foot_support:"支援", foot_business:"商務合作", foot_c5:"法律", foot_risk:"風險披露", foot_cookie:"Cookie 政策",
       foot_copy:"© 2026 LevelUp Land. 成長者的群島。", foot_terms:"條款", foot_privacy:"隱私",
       cookie_text:"我們使用 Cookie 以保持登入狀態、記住你的語言偏好並改善平台體驗。", cookie_accept:"接受", cookie_decline:"拒絕", cookie_privacy:"隱私政策"
     },
@@ -912,7 +914,7 @@
       stat1_num:"100K+", stat1_label:"Thủy Thủ Đã Lên Tàu", stat2_num:"500K+", stat2_label:"Phần Thưởng Đã Phát", stat3_num:"100%", stat3_label:"Công Bằng On-Chain",
       fin_h2:"Thủy triều đang dâng.", fin_p:"Quần đảo đã thắp lên ngọn hải đăng. Con tàu của bạn đang đợi bên bờ. Chỉ còn một câu hỏi — khi nào bạn ra khơi?", fin_cta1:"Ra Khơi Ngay →", fin_cta2:"Khám Phá Tài Liệu",
       foot_p:"Quần đảo của sự trưởng thành. Ra khơi mỗi ngày, trưởng thành không ngừng, và để đại dương đền đáp bạn — từ mọi bến bờ, và trên chuỗi.",
-      foot_c1:"Thế Giới", foot_c2:"Tài Nguyên", foot_c3:"Cộng Đồng", foot_whitepaper:"Sách Trắng", foot_docs:"Tài Liệu", foot_launch:"Mở Ứng Dụng", foot_c4:"Liên Hệ", foot_support:"Hỗ trợ", foot_business:"Hợp tác",
+      foot_c1:"Thế Giới", foot_c2:"Tài Nguyên", foot_c3:"Cộng Đồng", foot_whitepaper:"Sách Trắng", foot_docs:"Tài Liệu", foot_launch:"Mở Ứng Dụng", foot_help:"Trung Tâm Trợ Giúp", foot_news:"Thông Báo", foot_c4:"Liên Hệ", foot_support:"Hỗ trợ", foot_business:"Hợp tác", foot_c5:"Pháp Lý", foot_risk:"Công Bố Rủi Ro", foot_cookie:"Chính Sách Cookie",
       foot_copy:"© 2026 LevelUp Land. Quần đảo của sự trưởng thành.", foot_terms:"Điều Khoản", foot_privacy:"Bảo Mật",
       cookie_text:"Chúng tôi sử dụng cookie để giữ bạn đăng nhập, ghi nhớ ngôn ngữ và cải thiện Nền tảng.", cookie_accept:"Chấp nhận", cookie_decline:"Từ chối", cookie_privacy:"Chính sách Bảo mật"
     },
@@ -934,7 +936,7 @@
       stat1_num:"10万+", stat1_label:"乗船した航海者", stat2_num:"50万+", stat2_label:"配布済みの報酬", stat3_num:"100%", stat3_label:"オンチェーンで公平",
       fin_h2:"潮が満ちてくる。", fin_p:"群島は灯台を灯した。あなたの船は岸で待っている。残された問いはただ一つ —— いつ航海に出るのか？", fin_cta1:"今すぐ航海へ →", fin_cta2:"ドキュメントを見る",
       foot_p:"成長の群島。毎日航海し、限りなく成長し、海に報いてもらおう —— あらゆる岸辺から、そしてオンチェーンで。",
-      foot_c1:"ワールド", foot_c2:"リソース", foot_c3:"コミュニティ", foot_whitepaper:"ホワイトペーパー", foot_docs:"ドキュメント", foot_launch:"アプリを開く", foot_c4:"お問い合わせ", foot_support:"サポート", foot_business:"ビジネス",
+      foot_c1:"ワールド", foot_c2:"リソース", foot_c3:"コミュニティ", foot_whitepaper:"ホワイトペーパー", foot_docs:"ドキュメント", foot_launch:"アプリを開く", foot_help:"ヘルプセンター", foot_news:"お知らせ", foot_c4:"お問い合わせ", foot_support:"サポート", foot_business:"ビジネス", foot_c5:"法的情報", foot_risk:"リスク開示", foot_cookie:"Cookie ポリシー",
       foot_copy:"© 2026 LevelUp Land. 成長の群島。", foot_terms:"利用規約", foot_privacy:"プライバシー",
       cookie_text:"当サイトでは、ログイン状態の保持、言語設定の記憶、プラットフォーム改善のために Cookie を使用します。", cookie_accept:"同意する", cookie_decline:"拒否する", cookie_privacy:"プライバシーポリシー"
     },
@@ -956,7 +958,7 @@
       stat1_num:"100K+", stat1_label:"Pelaut di Kapal", stat2_num:"500K+", stat2_label:"Hadiah Dibagikan", stat3_num:"100%", stat3_label:"Adil On-Chain",
       fin_h2:"Air pasang mulai naik.", fin_p:"Kepulauan telah menyalakan mercusuarnya. Kapalmu menunggu di pantai. Tinggal satu pertanyaan — kapan kamu berlayar?", fin_cta1:"Berlayar Sekarang →", fin_cta2:"Jelajahi Dokumen",
       foot_p:"Kepulauan pertumbuhan. Berlayar setiap hari, bertumbuh tanpa henti, dan biarkan samudra membalasmu — dari setiap pesisir, dan on-chain.",
-      foot_c1:"Dunia", foot_c2:"Sumber Daya", foot_c3:"Komunitas", foot_whitepaper:"Whitepaper", foot_docs:"Dokumen", foot_launch:"Buka Aplikasi", foot_c4:"Kontak", foot_support:"Dukungan", foot_business:"Bisnis",
+      foot_c1:"Dunia", foot_c2:"Sumber Daya", foot_c3:"Komunitas", foot_whitepaper:"Whitepaper", foot_docs:"Dokumen", foot_launch:"Buka Aplikasi", foot_help:"Pusat Bantuan", foot_news:"Pengumuman", foot_c4:"Kontak", foot_support:"Dukungan", foot_business:"Bisnis", foot_c5:"Hukum", foot_risk:"Pengungkapan Risiko", foot_cookie:"Kebijakan Cookie",
       foot_copy:"© 2026 LevelUp Land. Kepulauan Pertumbuhan.", foot_terms:"Ketentuan", foot_privacy:"Privasi",
       cookie_text:"Kami menggunakan cookie untuk menjaga Anda tetap masuk, mengingat bahasa Anda, dan meningkatkan Platform.", cookie_accept:"Terima", cookie_decline:"Tolak", cookie_privacy:"Kebijakan Privasi"
     },
@@ -978,7 +980,7 @@
       stat1_num:"100K+", stat1_label:"Navigateurs à bord", stat2_num:"500K+", stat2_label:"Récompenses distribuées", stat3_num:"100%", stat3_label:"Équité On-Chain",
       fin_h2:"La marée monte.", fin_p:"L'archipel a allumé son phare. Votre navire attend sur le rivage. Une seule question demeure — quand prenez-vous le large ?", fin_cta1:"Prendre le large →", fin_cta2:"Explorer les docs",
       foot_p:"L'archipel de la croissance. Naviguez chaque jour, grandissez sans fin, et laissez l'océan vous récompenser — de chaque rivage, et on-chain.",
-      foot_c1:"L'Univers", foot_c2:"Ressources", foot_c3:"Communauté", foot_whitepaper:"Livre blanc", foot_docs:"Docs", foot_launch:"Lancer l'app", foot_c4:"Contact", foot_support:"Support", foot_business:"Partenariats",
+      foot_c1:"L'Univers", foot_c2:"Ressources", foot_c3:"Communauté", foot_whitepaper:"Livre blanc", foot_docs:"Docs", foot_launch:"Lancer l'app", foot_help:"Centre d'aide", foot_news:"Annonces", foot_c4:"Contact", foot_support:"Support", foot_business:"Partenariats", foot_c5:"Mentions légales", foot_risk:"Divulgation des risques", foot_cookie:"Politique de cookies",
       foot_copy:"© 2026 LevelUp Land. L'archipel de la croissance.", foot_terms:"Conditions", foot_privacy:"Confidentialité",
       cookie_text:"Nous utilisons des cookies pour vous garder connecté, mémoriser votre langue et améliorer la plateforme.", cookie_accept:"Accepter", cookie_decline:"Refuser", cookie_privacy:"Politique de confidentialité"
     },
@@ -1000,7 +1002,7 @@
       stat1_num:"100K+", stat1_label:"Seefahrer an Bord", stat2_num:"500K+", stat2_label:"Ausgeschüttete Belohnungen", stat3_num:"100%", stat3_label:"On-Chain-Fair",
       fin_h2:"Die Flut steigt.", fin_p:"Das Archipel hat sein Leuchtfeuer entzündet. Dein Schiff wartet am Ufer. Bleibt nur eine Frage — wann stichst du in See?", fin_cta1:"Jetzt lossegeln →", fin_cta2:"Doku erkunden",
       foot_p:"Das Archipel des Wachstums. Segle täglich, wachse endlos und lass dich vom Ozean belohnen — von jeder Küste und on-chain.",
-      foot_c1:"Welt", foot_c2:"Ressourcen", foot_c3:"Community", foot_whitepaper:"Whitepaper", foot_docs:"Doku", foot_launch:"App starten", foot_c4:"Kontakt", foot_support:"Support", foot_business:"Business",
+      foot_c1:"Welt", foot_c2:"Ressourcen", foot_c3:"Community", foot_whitepaper:"Whitepaper", foot_docs:"Doku", foot_launch:"App starten", foot_help:"Hilfe-Center", foot_news:"Ankündigungen", foot_c4:"Kontakt", foot_support:"Support", foot_business:"Business", foot_c5:"Rechtliches", foot_risk:"Risikohinweise", foot_cookie:"Cookie-Richtlinie",
       foot_copy:"© 2026 LevelUp Land. Das Archipel des Wachstums.", foot_terms:"AGB", foot_privacy:"Datenschutz",
       cookie_text:"Wir verwenden Cookies, um dich angemeldet zu halten, deine Sprache zu speichern und die Plattform zu verbessern.", cookie_accept:"Akzeptieren", cookie_decline:"Ablehnen", cookie_privacy:"Datenschutzrichtlinie"
     }
@@ -1062,8 +1064,8 @@
   const closeBtn = document.getElementById('legalClose');
   const DOCS = {
     terms: {
-      title: 'Terms of Service',
-      html: `
+      title: { en: 'Terms of Service' },
+      html: { en: `
         <p class="legal-updated">Last Updated: July 9, 2026</p>
         <p class="legal-lead">These Terms of Service ("Terms") govern your access to and use of the LevelUp Land website, applications, smart contracts, and related services (together, the "Platform"). By creating an account, connecting a wallet, or otherwise accessing or using the Platform, you agree to be bound by these Terms. If you do not agree, do not use the Platform.</p>
         <h3>1. Definitions</h3>
@@ -1114,11 +1116,11 @@
         <p>If any provision of these Terms is found unenforceable, the remaining provisions remain in full effect. Our failure to enforce a provision is not a waiver of it. These Terms constitute the entire agreement between you and LevelUp Land regarding the Platform and supersede prior agreements on the subject.</p>
         <h3>17. Contact</h3>
         <p>Questions about these Terms may be sent to <a href="mailto:support@levelup.land">support@levelup.land</a> or submitted through our support channel.</p>
-      `
+      ` }
     },
     privacy: {
-      title: 'Privacy Policy',
-      html: `
+      title: { en: 'Privacy Policy' },
+      html: { en: `
         <p class="legal-updated">Last Updated: July 9, 2026</p>
         <p class="legal-lead">This Privacy Policy explains how LevelUp Land ("we", "us", "our") collects, uses, discloses, and protects information when you use our website, applications, and services (the "Platform"). By using the Platform, you consent to the practices described in this Policy.</p>
         <h3>1. Information We Collect</h3>
@@ -1153,13 +1155,242 @@
         <p>We may update this Privacy Policy from time to time. Material changes will be indicated by updating the "Last Updated" date above, and where appropriate we will provide additional notice.</p>
         <h3>13. Contact</h3>
         <p>For questions or requests regarding this Privacy Policy, contact us at <a href="mailto:support@levelup.land">support@levelup.land</a>.</p>
-      `
+      ` }
+    },
+    risk: {
+      title: { en: 'Risk Disclosure Statement', zh: '風險披露聲明' },
+      html: {
+        en: `
+        <p class="legal-updated">Last Updated: July 13, 2026</p>
+        <p class="legal-lead">Before using LevelUp Land (the "Platform") and its related services (including but not limited to Level, Arena, Quest, and Giveaway), please read this Risk Disclosure Statement carefully and make sure you fully understand it. By connecting a wallet, participating in quests, or using the Platform in any way, you are deemed to have read, understood, and accepted all of the risks described in this Statement.</p>
+        <p><strong>Important notice: Nothing on the Platform constitutes investment advice, financial advice, legal advice, or tax advice. The prices of digital assets are highly volatile, and you may lose your entire investment. Only participate with funds you can afford to lose.</strong></p>
+        <h3>1. General Risks of Digital Assets</h3>
+        <ol>
+          <li><strong>Price volatility risk</strong> — The prices of cryptocurrencies, tokens, and other digital assets may fluctuate dramatically within short periods of time and may fall to zero. The value of any rewards, tokens, or digital assets you obtain through the Platform is not guaranteed.</li>
+          <li><strong>Liquidity risk</strong> — Some digital assets may lack an active trading market, and you may be unable to liquidate them at your desired time or price.</li>
+          <li><strong>Regulatory risk</strong> — Regulatory policies on digital assets vary across jurisdictions and continue to evolve. Changes in laws and regulations may have a material adverse effect on the value, availability, or legality of digital assets, and may result in some or all of the Platform's services becoming unavailable in certain regions.</li>
+          <li><strong>Tax risk</strong> — Holding, receiving, or disposing of digital assets may give rise to tax obligations. You should consult a professional tax advisor and comply with the tax laws of your jurisdiction.</li>
+        </ol>
+        <h3>2. Blockchain and Technology Risks</h3>
+        <ol>
+          <li><strong>Irreversibility</strong> — Once confirmed, blockchain transactions cannot be reversed. Losses caused by your operational errors (such as sending to a wrong address or selecting a wrong network) cannot be recovered, and the Platform is unable to reverse transactions or provide compensation.</li>
+          <li><strong>Smart contract risk</strong> — Smart contracts used by the Platform or by third-party projects may contain vulnerabilities or defects, or may be subject to attacks. Even audited contracts cannot be guaranteed to be free of risk.</li>
+          <li><strong>Network risk</strong> — Underlying blockchain networks may experience congestion, forks, reorganizations, outages, or consensus attacks, resulting in delayed or failed transactions or loss of assets.</li>
+          <li><strong>Private key and wallet security</strong> — You are solely responsible for safeguarding your wallet private keys and seed phrases. If a private key is lost or compromised, the associated assets will be permanently lost or stolen, and the Platform cannot recover them. <strong>No member of the Platform's staff will ever ask you for your private key or seed phrase.</strong></li>
+        </ol>
+        <h3>3. Risks Related to Platform Services</h3>
+        <ol>
+          <li><strong>Quest and reward risk</strong> — The timing, amount, and form of points, tokens, or other rewards obtainable through Quest, Arena, Giveaway, and similar features may be adjusted in accordance with the applicable activity rules. Points and in-platform benefits do not represent any fiat currency value and do not constitute securities, equity, or debt claims.</li>
+          <li><strong>Third-party project risk</strong> — Third-party projects, quests, and links displayed on or integrated with the Platform are provided by third parties. The Platform makes no express or implied warranty as to the authenticity, security, legality, or investment value of any third-party project. You bear all risks and losses arising from your interactions with third parties (including wallet connections, signatures, and approvals).</li>
+          <li><strong>Approval and signature risk</strong> — Before interacting with any on-chain contract, signing any message, or granting any approval, you must independently verify the target contract and the scope of the approval. Excessive approvals may result in your assets being transferred without your consent.</li>
+          <li><strong>Service interruption risk</strong> — The Platform may suspend or terminate some or all of its services due to maintenance, upgrades, force majeure, or other reasons, which may affect your experience or interests.</li>
+        </ol>
+        <h3>4. Fraud and Phishing Risks</h3>
+        <ol>
+          <li>The only official website of the Platform is <strong>levelup.land</strong>. Please verify the URL carefully and beware of counterfeit websites, fake airdrops, and phishing links.</li>
+          <li>Official announcements are published only through the Platform's website and its officially verified community channels (X / Twitter, Telegram, Discord).</li>
+          <li>The Platform will never ask you to: provide your private key or seed phrase; transfer funds to any address in order to "unlock" or "verify" a reward; or pay any form of "deposit" or "fee" to claim a reward.</li>
+          <li>If you encounter anything suspicious, please verify immediately through official support channels.</li>
+        </ol>
+        <h3>5. Eligibility and Compliance</h3>
+        <ol>
+          <li>You are responsible for ensuring that your use of the Platform complies with the laws and regulations of your jurisdiction. If participation in digital asset activities is prohibited or restricted where you are located, you must not use the Platform.</li>
+          <li>The Platform's services are not available to users in sanctioned regions or to any persons prohibited under applicable law.</li>
+          <li>You must be at least 18 years old (or the age of legal majority in your jurisdiction) to use the Platform.</li>
+        </ol>
+        <h3>6. No Investment Advice</h3>
+        <p>All information displayed on the Platform (including project descriptions, data, rankings, and community content) is for reference only and does not constitute any form of offer, solicitation, recommendation, or investment advice. Before making any decision, you should do your own research (DYOR) and, where necessary, consult licensed professionals.</p>
+        <h3>7. Limitation of Liability</h3>
+        <p>To the maximum extent permitted by applicable law, the Platform and its affiliates and team members shall not be liable for any direct or indirect losses you suffer as a result of using the Platform, participating in quests, interacting with third-party projects, or holding digital assets. Specific liability terms are governed by the Terms of Service.</p>
+        <h3>8. Updates to This Statement</h3>
+        <p>We may update this Statement from time to time. Updated versions take effect upon posting on this page. Please review it periodically. Your continued use of the Platform after an update constitutes acceptance of the updated Statement.</p>
+        <h3>9. Contact Us</h3>
+        <p>If you have any questions about this Statement, please contact us at <a href="mailto:support@levelup.land">support@levelup.land</a>, or reach us through our official communities: <a href="https://discord.gg/35RpYtTNuV" target="_blank" rel="noopener">Discord</a> / <a href="https://t.me/LEVELUP_DAO" target="_blank" rel="noopener">Telegram</a>.</p>
+        `,
+        zh: `
+        <p class="legal-updated">最後更新日期：2026 年 7 月 13 日</p>
+        <p class="legal-lead">在使用 LevelUp Land（以下簡稱「本平台」）及其相關服務（包括但不限於 Level、Arena、Quest、Giveaway 等功能）之前，請您仔細閱讀並充分理解本風險披露聲明。您連接錢包、參與任務或以任何方式使用本平台，即視為您已閱讀、理解並接受本聲明所述之全部風險。</p>
+        <p><strong>重要提示：本平台提供的任何內容均不構成投資建議、財務建議、法律建議或稅務建議。數位資產價格波動劇烈，您可能損失全部投入。請僅以您能承受損失的資金參與。</strong></p>
+        <h3>一、數位資產的一般風險</h3>
+        <ol>
+          <li><strong>價格波動風險</strong>：加密貨幣、代幣及其他數位資產的價格可能在短時間內大幅波動，甚至歸零。您透過本平台獲得的任何獎勵、代幣或數位資產，其價值均不受保證。</li>
+          <li><strong>流動性風險</strong>：部分數位資產可能缺乏活躍的交易市場，您可能無法在期望的時間或價格將其變現。</li>
+          <li><strong>監管風險</strong>：各司法轄區對數位資產的監管政策存在差異且持續變化。相關法律法規的變動可能對數位資產的價值、可用性或合法性產生重大不利影響，亦可能導致本平台部分或全部服務在特定地區無法提供。</li>
+          <li><strong>稅務風險</strong>：持有、獲得或處置數位資產可能產生納稅義務。您應自行諮詢專業稅務顧問，並遵守所在地稅務法規。</li>
+        </ol>
+        <h3>二、區塊鏈與技術風險</h3>
+        <ol>
+          <li><strong>不可逆性</strong>：區塊鏈交易一經確認即不可撤銷。因您操作失誤（如轉錯地址、選錯網路）造成的損失無法恢復，本平台無法為您撤回或補償。</li>
+          <li><strong>智能合約風險</strong>：本平台及第三方項目所使用的智能合約可能存在漏洞、缺陷或遭受攻擊，即使經過安全審計，亦無法完全排除風險。</li>
+          <li><strong>網路風險</strong>：底層區塊鏈網路可能發生擁堵、分叉、重組、停機或共識攻擊，導致交易延遲、失敗或資產損失。</li>
+          <li><strong>私鑰與錢包安全</strong>：您的錢包私鑰、助記詞由您自行保管。私鑰一旦遺失或洩露，相關資產將永久丟失或被盜，本平台無法找回。<strong>本平台任何工作人員均不會向您索取私鑰或助記詞。</strong></li>
+        </ol>
+        <h3>三、與本平台服務相關的風險</h3>
+        <ol>
+          <li><strong>任務與獎勵風險</strong>：透過 Quest、Arena、Giveaway 等功能可獲得的積分、代幣或其他獎勵，其發放時間、數量與形式可能依活動規則調整。積分或平台內權益不代表任何法定貨幣價值，亦不構成證券、股權或債權。</li>
+          <li><strong>第三方項目風險</strong>：本平台展示或接入的第三方項目、任務與連結由第三方提供。本平台不對第三方項目的真實性、安全性、合法性或投資價值作任何明示或默示的保證。您與第三方的交互（包括連接錢包、簽名、授權）所產生的風險與損失由您自行承擔。</li>
+          <li><strong>授權與簽名風險</strong>：在鏈上與任何合約交互、進行簽名或授權（Approve）操作前，請務必自行核實對象合約與授權範圍。過度授權可能導致資產被轉移。</li>
+          <li><strong>服務中斷風險</strong>：本平台可能因維護、升級、不可抗力或其他原因暫停或終止部分或全部服務，可能對您的使用體驗或權益造成影響。</li>
+        </ol>
+        <h3>四、詐騙與釣魚風險</h3>
+        <ol>
+          <li>本平台唯一官方網站為 <strong>levelup.land</strong>。請仔細核對網址，警惕仿冒網站、假冒空投與釣魚連結。</li>
+          <li>官方公告僅透過本平台網站及經官方認證的社群頻道（X / Twitter、Telegram、Discord）發布。</li>
+          <li>本平台不會以任何形式要求您：提供私鑰或助記詞；向任何地址轉帳以「解鎖」或「驗證」獎勵；支付任何形式的「保證金」或「手續費」以領取獎勵。</li>
+          <li>如遇可疑情況，請立即透過官方支援渠道核實。</li>
+        </ol>
+        <h3>五、資格與合規</h3>
+        <ol>
+          <li>您應確保使用本平台的行為符合您所在司法轄區的法律法規。若您所在地區禁止或限制參與數位資產相關活動，您不應使用本平台。</li>
+          <li>本平台服務不面向受制裁地區的用戶及其他依適用法律被禁止的對象開放。</li>
+          <li>您必須年滿 18 歲（或您所在地區規定的法定成年年齡）方可使用本平台。</li>
+        </ol>
+        <h3>六、無投資建議</h3>
+        <p>本平台展示的所有資訊（包括項目介紹、數據、排名、社群內容）僅供參考，不構成任何形式的要約、招攬、推薦或投資建議。您在作出任何決策前，應自行研究（DYOR）並在必要時諮詢持牌專業人士。</p>
+        <h3>七、責任限制</h3>
+        <p>在適用法律允許的最大範圍內，對於您因使用本平台、參與任務、與第三方項目交互或持有數位資產所遭受的任何直接或間接損失，本平台及其關聯方、團隊成員不承擔責任。具體責任條款以《服務條款》為準。</p>
+        <h3>八、聲明更新</h3>
+        <p>我們可能不時更新本聲明。更新後的版本於本頁面發布時即生效。請定期查閱。您在更新後繼續使用本平台，即視為接受更新後的內容。</p>
+        <h3>九、聯絡我們</h3>
+        <p>如您對本聲明有任何疑問，請透過電子郵件 <a href="mailto:support@levelup.land">support@levelup.land</a> 聯絡我們，或加入官方社群：<a href="https://discord.gg/35RpYtTNuV" target="_blank" rel="noopener">Discord</a> / <a href="https://t.me/LEVELUP_DAO" target="_blank" rel="noopener">Telegram</a>。</p>
+        `
+      }
+    },
+    cookies: {
+      title: { en: 'Cookie Policy', zh: 'Cookie 政策' },
+      html: {
+        en: `
+        <p class="legal-updated">Last Updated: July 13, 2026</p>
+        <p class="legal-lead">Welcome to LevelUp Land (the "Platform", "we", "us" or "our"). This Cookie Policy explains how we use cookies and similar technologies on levelup.land and its subdomains (the "Website"). This Policy should be read together with our Privacy Policy.</p>
+        <h3>1. What Are Cookies?</h3>
+        <p>Cookies are small text files stored on your device (computer, mobile phone, or tablet) when you visit a website. Cookies enable a website to remember your actions and preferences (such as login status, language, and display settings) so that you do not have to re-enter them each time you return to the site or browse between pages.</p>
+        <p>In addition to cookies, we may also use similar technologies, including:</p>
+        <ul>
+          <li><strong>Local Storage / Session Storage</strong> — used to store information such as wallet connection status and interface preferences in your browser;</li>
+          <li><strong>Pixel tags and SDKs</strong> — used for statistical and analytics purposes.</li>
+        </ul>
+        <p>In this Policy, the term "cookies" covers all of the above similar technologies.</p>
+        <h3>2. What Types of Cookies Do We Use?</h3>
+        <h3>2.1 Strictly Necessary Cookies</h3>
+        <p>These cookies are essential for the Website to function properly and cannot be switched off in our systems. They are usually only set in response to actions you take that amount to a request for services, such as maintaining your login session, recording your wallet connection status, protecting account and transaction security, and remembering your cookie preference choices. Items we currently set include:</p>
+        <ul>
+          <li><strong>Login session</strong> — maintains your signed-in state (session; deleted when it ends);</li>
+          <li><strong>ll_cookie</strong> — records your cookie consent choice (stored locally for up to 12 months or until you clear your browser data);</li>
+          <li><strong>ll_lang</strong> — remembers your language preference (stored locally until you clear your browser data);</li>
+          <li><strong>Wallet connection state</strong> — records the connection status of your wallet (session).</li>
+        </ul>
+        <h3>2.2 Functional Cookies</h3>
+        <p>These cookies are used to remember your preferences and provide enhanced, personalized features, such as:</p>
+        <ul>
+          <li>Language and region preferences;</li>
+          <li>Interface theme (dark/light mode);</li>
+          <li>Announcements or prompts you have dismissed.</li>
+        </ul>
+        <h3>2.3 Analytics and Performance Cookies</h3>
+        <p>These cookies help us understand how visitors use the Website so that we can improve the product experience, for example:</p>
+        <ul>
+          <li>Page view and navigation path statistics;</li>
+          <li>Feature usage frequency analysis;</li>
+          <li>Error and performance monitoring.</li>
+        </ul>
+        <p>We may use third-party analytics services (such as website traffic measurement tools) for these purposes. These services may set their own cookies.</p>
+        <h3>2.4 Marketing Cookies</h3>
+        <p>These cookies are used to track the effectiveness of promotional campaigns and measure ad conversions, and may be set by our marketing partners.</p>
+        <h3>3. Third-Party Cookies</h3>
+        <p>Some cookies are provided by third-party services. When you use the following features, the relevant third parties may set cookies or read device information:</p>
+        <ul>
+          <li>Embedded social media content (X / Twitter, Discord, Telegram, etc.);</li>
+          <li>Third-party wallet services (such as MetaMask, WalletConnect, etc.) and their SDKs;</li>
+          <li>Customer service and support tools.</li>
+        </ul>
+        <p>The processing of information by these third parties is governed by their respective privacy policies, which we encourage you to review.</p>
+        <h3>4. How Long Do Cookies Last?</h3>
+        <ul>
+          <li><strong>Session cookies</strong> — automatically deleted when you close your browser;</li>
+          <li><strong>Persistent cookies</strong> — remain on your device until they expire or you delete them manually. Their duration depends on their purpose and generally does not exceed 12 months.</li>
+        </ul>
+        <h3>5. How Can You Manage Cookies?</h3>
+        <ol>
+          <li><strong>Cookie preference settings</strong> — accept or decline non-essential cookies via the cookie banner on the Website;</li>
+          <li><strong>Browser settings</strong> — most browsers allow you to view, delete, or block cookies. Please refer to the help documentation of your browser (Chrome, Safari, Firefox, Edge, etc.);</li>
+          <li><strong>Third-party opt-out mechanisms</strong> — for analytics cookies, you may also use the opt-out tools provided by the relevant service providers.</li>
+        </ol>
+        <p>Please note: disabling strictly necessary cookies may prevent certain features of the Website (including login, wallet connection, and quest interactions) from functioning properly.</p>
+        <h3>6. Updates to This Policy</h3>
+        <p>We may update this Cookie Policy from time to time to reflect technical, legal, or business changes. The updated Policy will be posted on this page with a revised "Last Updated" date. For material changes, we will notify you through a website announcement or other appropriate means.</p>
+        <h3>7. Contact Us</h3>
+        <p>If you have any questions about this Cookie Policy, please contact us at <a href="mailto:support@levelup.land">support@levelup.land</a>, or reach us through our official communities: <a href="https://discord.gg/35RpYtTNuV" target="_blank" rel="noopener">Discord</a> / <a href="https://t.me/LEVELUP_DAO" target="_blank" rel="noopener">Telegram</a>.</p>
+        `,
+        zh: `
+        <p class="legal-updated">最後更新日期：2026 年 7 月 13 日</p>
+        <p class="legal-lead">歡迎來到 LevelUp Land（以下簡稱「本平台」、「我們」）。本 Cookie 政策說明我們如何在 levelup.land 及其子域名（以下簡稱「本網站」）上使用 Cookie 及類似技術。本政策應與我們的《隱私政策》一併閱讀。</p>
+        <h3>一、什麼是 Cookie？</h3>
+        <p>Cookie 是您造訪網站時儲存在您的裝置（電腦、手機或平板）上的小型文字檔案。Cookie 使網站能夠記住您的操作與偏好（例如登入狀態、語言、顯示設定），讓您在再次造訪或瀏覽不同頁面時不必重複設定。</p>
+        <p>除 Cookie 外，我們亦可能使用類似技術，包括：</p>
+        <ul>
+          <li><strong>本地儲存（Local Storage / Session Storage）</strong>：用於在您的瀏覽器中儲存錢包連接狀態、介面偏好等資訊；</li>
+          <li><strong>像素標籤（Pixel Tags）與 SDK</strong>：用於統計與分析目的。</li>
+        </ul>
+        <p>本政策中「Cookie」一詞涵蓋上述所有類似技術。</p>
+        <h3>二、我們使用哪些類型的 Cookie？</h3>
+        <h3>1. 嚴格必要 Cookie（Strictly Necessary）</h3>
+        <p>此類 Cookie 為本網站正常運作所必需，無法在我們的系統中關閉，通常僅在您進行相當於服務請求的操作時設定，例如維持登入工作階段、記錄錢包連接狀態、保障帳戶與交互安全、記錄您對 Cookie 偏好的選擇。我們目前設定的項目包括：</p>
+        <ul>
+          <li><strong>登入工作階段</strong> — 維持您的登入狀態（工作階段結束後刪除）；</li>
+          <li><strong>ll_cookie</strong> — 記錄您的 Cookie 同意選擇（本地儲存，最長 12 個月或直至您清除瀏覽器資料）；</li>
+          <li><strong>ll_lang</strong> — 記住您的語言偏好（本地儲存，直至您清除瀏覽器資料）；</li>
+          <li><strong>錢包連接狀態</strong> — 記錄您的錢包連接狀態（工作階段）。</li>
+        </ul>
+        <h3>2. 功能性 Cookie（Functional）</h3>
+        <p>用於記住您的偏好設定，提供增強的個人化功能，例如：</p>
+        <ul>
+          <li>語言與地區偏好；</li>
+          <li>介面主題（深色／淺色模式）；</li>
+          <li>已關閉的公告或提示。</li>
+        </ul>
+        <h3>3. 分析與效能 Cookie（Analytics）</h3>
+        <p>用於了解訪客如何使用本網站，幫助我們改進產品體驗，例如：</p>
+        <ul>
+          <li>頁面瀏覽量與訪問路徑統計；</li>
+          <li>功能使用頻率分析；</li>
+          <li>錯誤與效能監測。</li>
+        </ul>
+        <p>我們可能為此使用第三方分析服務（如網站流量統計工具），這些服務可能會設定其自身的 Cookie。</p>
+        <h3>4. 行銷 Cookie（Marketing）</h3>
+        <p>用於追蹤推廣活動效果、衡量廣告轉化，可能由我們的行銷合作夥伴設定。</p>
+        <h3>三、第三方 Cookie</h3>
+        <p>部分 Cookie 由第三方服務提供，當您使用以下功能時，相關第三方可能會設定 Cookie 或讀取裝置資訊：</p>
+        <ul>
+          <li>嵌入的社群媒體內容（X / Twitter、Discord、Telegram 等）；</li>
+          <li>第三方錢包服務（如 MetaMask、WalletConnect 等）及其 SDK；</li>
+          <li>客服與支援工具。</li>
+        </ul>
+        <p>這些第三方對資訊的處理受其各自的隱私政策約束，我們建議您查閱相關政策。</p>
+        <h3>四、Cookie 的存續期間</h3>
+        <ul>
+          <li><strong>工作階段 Cookie（Session Cookies）</strong>：在您關閉瀏覽器後自動刪除；</li>
+          <li><strong>持久性 Cookie（Persistent Cookies）</strong>：在您的裝置上保留至到期或被您手動刪除，存續期間依其用途而定，一般不超過 12 個月。</li>
+        </ul>
+        <h3>五、如何管理 Cookie？</h3>
+        <ol>
+          <li><strong>Cookie 偏好設定</strong>：透過本網站的 Cookie 橫幅選擇接受或拒絕非必要 Cookie；</li>
+          <li><strong>瀏覽器設定</strong>：大多數瀏覽器允許您查看、刪除或封鎖 Cookie。相關操作請參閱您所用瀏覽器的說明文件（Chrome、Safari、Firefox、Edge 等）；</li>
+          <li><strong>第三方退出機制</strong>：針對分析類 Cookie，您亦可透過相關服務商提供的退出工具（opt-out）停用。</li>
+        </ol>
+        <p>請注意：停用嚴格必要 Cookie 可能導致本網站部分功能（包括登入、錢包連接、任務交互）無法正常使用。</p>
+        <h3>六、政策更新</h3>
+        <p>我們可能不時更新本 Cookie 政策，以反映技術、法律或業務上的變化。更新後的政策將於本頁面發布，並更新頁首的「最後更新日期」。重大變更時，我們將透過網站公告或其他適當方式通知您。</p>
+        <h3>七、聯絡我們</h3>
+        <p>如您對本 Cookie 政策有任何疑問，請透過電子郵件 <a href="mailto:support@levelup.land">support@levelup.land</a> 與我們聯絡，或加入官方社群：<a href="https://discord.gg/35RpYtTNuV" target="_blank" rel="noopener">Discord</a> / <a href="https://t.me/LEVELUP_DAO" target="_blank" rel="noopener">Telegram</a>。</p>
+        `
+      }
     }
   };
   const open = function (type) {
     const d = DOCS[type]; if (!d) return;
-    titleEl.textContent = d.title;
-    bodyEl.innerHTML = d.html;
+    const zh = document.documentElement.lang === 'zh-Hant';
+    titleEl.textContent = (zh && d.title.zh) || d.title.en;
+    bodyEl.innerHTML = (zh && d.html.zh) || d.html.en;
     overlay.hidden = false;
     document.body.classList.add('modal-open');
     setTimeout(function () { overlay.classList.add('open'); }, 10);

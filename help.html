@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Help Center · LevelUp Land</title>
+<meta name="description" content="Answers to common questions about using LevelUp Land — quests, rewards, Arena, giveaways, and account security." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #05070a;
+    --fg: #eef6f8;
+    --muted: #8ea3ab;
+    --cyan: #24d0fa;
+    --cyan-soft: #8fe2fc;
+    --font-display: "Unbounded", sans-serif;
+    --font-body: "Montserrat", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: radial-gradient(120% 90% at 50% 0%, #0d2231, #05070a 70%) fixed var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    line-height: 1.75;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+  }
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 0.9rem clamp(1.25rem, 5vw, 4rem);
+    background: rgba(5,7,10,0.72);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--fg); }
+  .brand svg { height: 24px; width: auto; }
+  .brand b { font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; letter-spacing: 0.02em; white-space: nowrap; }
+  .brand em { font-style: normal; color: var(--cyan); }
+  .nav-right { display: flex; align-items: center; gap: 1.2rem; }
+  .nav-link { color: var(--muted); text-decoration: none; font-size: 0.87rem; transition: color 0.2s; white-space: nowrap; }
+  .nav-link:hover { color: var(--cyan); }
+  .lang-toggle { display: flex; border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; overflow: hidden; }
+  .lang-toggle button { background: none; border: none; color: var(--muted); font-family: var(--font-body); font-size: 0.78rem; font-weight: 600; padding: 0.32rem 0.85rem; cursor: pointer; transition: color 0.2s, background 0.2s; }
+  .lang-toggle button.on { background: rgba(36,208,250,0.16); color: var(--cyan); }
+  main { flex: 1; width: 100%; max-width: 820px; margin: 0 auto; padding: clamp(2.5rem, 7vh, 4.5rem) 1.4rem 5rem; }
+  h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem, 5vw, 2.5rem); line-height: 1.15; margin-bottom: 1.1rem; }
+  .lead { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+  h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.12rem; color: var(--cyan); margin: 2.8rem 0 0.9rem; padding-top: 1.8rem; border-top: 1px solid rgba(255,255,255,0.07); }
+  h3 { font-size: 0.99rem; font-weight: 700; margin: 1.6rem 0 0.35rem; }
+  p { color: rgba(238,246,248,0.76); font-size: 0.92rem; margin: 0.45rem 0; }
+  ul, ol { margin: 0.45rem 0 0.45rem 1.25rem; }
+  li { color: rgba(238,246,248,0.76); font-size: 0.92rem; margin: 0.3rem 0; }
+  li::marker { color: var(--cyan); }
+  a { color: var(--cyan); }
+  strong { color: var(--fg); }
+  article[hidden] { display: none; }
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 1.8rem clamp(1.25rem, 5vw, 4rem);
+    display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap;
+    color: var(--muted); font-size: 0.8rem;
+  }
+  .foot-links a { color: var(--muted); text-decoration: none; margin-left: 1.3rem; transition: color 0.2s; }
+  .foot-links a:first-child { margin-left: 0; }
+  .foot-links a:hover { color: var(--cyan); }
+  @media (max-width: 560px) {
+    .brand b { display: none; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 602 743" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M476.259 392.918C476.322 393.052 476.431 393.159 476.565 393.222C476.7 393.284 476.852 393.297 476.995 393.26C477.138 393.222 477.264 393.135 477.35 393.015C477.437 392.895 477.478 392.748 477.468 392.6V144.046C477.466 143.759 477.403 143.476 477.284 143.216C477.166 142.956 476.993 142.724 476.779 142.537C476.565 142.35 476.314 142.212 476.043 142.132C475.772 142.051 475.487 142.031 475.208 142.072C399.636 152.577 332.627 185.142 273.417 233.02C256.163 246.984 241.478 262.434 229.36 279.369C229.154 279.659 229.035 280 229.016 280.355C228.997 280.71 229.079 281.062 229.252 281.372C229.426 281.682 229.683 281.936 229.995 282.106C230.307 282.275 230.661 282.353 231.015 282.33C249.065 281.056 271.857 278.828 289.779 281.247C302.555 282.945 316.572 285.81 331.831 289.842C332.089 289.91 332.325 290.041 332.519 290.224C332.713 290.407 332.858 290.636 332.94 290.89C333.022 291.143 333.04 291.413 332.991 291.675C332.941 291.937 332.827 292.182 332.659 292.389C321.729 305.886 311.744 319.744 302.703 333.963C249.606 417.387 209.655 506.128 182.851 600.185C182.594 601.103 182.04 601.911 181.276 602.486C180.511 603.06 179.577 603.37 178.617 603.368H2.16558C1.87587 603.368 1.58901 603.31 1.32214 603.197C1.05528 603.085 0.813857 602.919 0.611994 602.712C0.410132 602.504 0.25201 602.258 0.147047 601.988C0.0420836 601.718 -0.00758383 601.429 0.00093694 601.14C2.12316 516.909 19.1857 434.981 51.1887 355.355C97.3151 240.628 179.509 142.645 286.978 81.8754C316.71 65.0992 353.287 46.6041 389.959 34.7303C458.379 12.5319 528.136 0.955184 599.231 0.000185178C599.593 -0.00402656 599.952 0.063644 600.288 0.199337C600.624 0.335031 600.929 0.536038 601.187 0.790674C601.445 1.04531 601.649 1.34854 601.789 1.68278C601.928 2.01702 602 2.37559 602 2.7378V601.363C602 601.869 601.802 602.355 601.45 602.713C601.098 603.071 600.62 603.273 600.122 603.273H388.621C387.626 603.273 386.653 603.559 385.817 604.095C384.982 604.631 384.32 605.395 383.91 606.297L322.217 741.747C322.081 742.045 321.854 742.291 321.568 742.449C321.281 742.608 320.952 742.67 320.628 742.627C320.303 742.585 320.001 742.439 319.766 742.212C319.531 741.985 319.375 741.688 319.321 741.365C306.014 662.865 311.744 583.059 329.093 504.59C336.192 472.374 351.727 425.866 359.08 403.041C367.59 376.598 379.21 348.903 393.938 319.956C394.146 319.546 394.437 319.183 394.792 318.89C395.147 318.596 395.56 318.379 396.004 318.25C396.448 318.122 396.915 318.086 397.375 318.144C397.836 318.202 398.28 318.353 398.681 318.588C428.732 336.223 458.559 362.04 476.259 392.918Z" fill="#24D0FA"/>
+    </svg>
+    <b>LevelUp <em>Land</em></b>
+  </a>
+  <div class="nav-right">
+    <a class="nav-link" href="announcements.html" data-zh="平台公告" data-en="Announcements">Announcements</a>
+    <a class="nav-link" href="index.html" data-zh="回首頁" data-en="Home">Home</a>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" data-set="zh">繁体中文</button>
+      <button type="button" data-set="en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<article data-lang-block="zh" hidden>
+  <h1>幫助中心</h1>
+  <p class="lead">歡迎來到 LevelUp Land 幫助中心。在這裡，你可以找到關於平台使用、任務參與、獎勵領取與帳戶安全的常見問題解答。若未找到你需要的答案，請透過頁面底部的方式聯絡我們。</p>
+
+  <h2>一、新手入門</h2>
+  <h3>1.1 LevelUp Land 是什麼？</h3>
+  <p>LevelUp Land 是成長者的群島——一個 Web3 任務與成長平台。你可以在這裡發現熱門項目、完成任務（Quest）、參與競技（Arena）與抽獎（Giveaway），並獲得相應的成長值與獎勵。</p>
+  <h3>1.2 如何開始使用？</h3>
+  <ol>
+    <li>造訪唯一官方網站 <strong>levelup.land</strong>；</li>
+    <li>點擊右上角「連接錢包」，選擇你的錢包（支援 MetaMask / OKX Wallet / WalletConnect 等）；</li>
+    <li>依提示完成簽名驗證（簽名僅用於驗證錢包所有權，不會產生任何鏈上費用，也不會轉移你的資產）；</li>
+    <li>完成後即可瀏覽任務、開始你的啟航之旅。</li>
+  </ol>
+  <h3>1.3 使用平台需要付費嗎？</h3>
+  <p>瀏覽與註冊完全免費。部分鏈上任務在交互時需要支付對應區塊鏈網路的 Gas 費用，該費用由區塊鏈網路收取，與本平台無關。</p>
+  <h3>1.4 支援哪些錢包與區塊鏈網路？</h3>
+  <ul>
+    <li>錢包：MetaMask、OKX Wallet、WalletConnect……</li>
+    <li>網路：BNB Chain</li>
+  </ul>
+
+  <h2>二、等級與成長值（Level）</h2>
+  <h3>2.1 成長值（XP）是什麼？如何獲得？</h3>
+  <p>成長值是衡量你在群島中成長進度的數值。你可以透過以下方式獲得：</p>
+  <ul>
+    <li>完成每日／每週任務；</li>
+    <li>參與 Quest 並通過驗證；</li>
+    <li>參加 Arena 競技活動；</li>
+    <li>邀請好友／社群活動等。</li>
+  </ul>
+  <h3>2.2 成長值會過期或被扣除嗎？</h3>
+  <p>成長值長期有效；但若偵測到作弊或違規行為，平台有權扣除相應成長值並依規則處理帳號。</p>
+
+  <h2>三、任務（Quest）</h2>
+  <h3>3.1 如何參與任務？</h3>
+  <ol>
+    <li>在「Quest」頁面瀏覽進行中的任務；</li>
+    <li>點擊任務卡片查看要求與獎勵；</li>
+    <li>依指引完成任務步驟（如關注社群、鏈上交互、答題等）；</li>
+    <li>返回任務頁點擊「驗證」，系統確認完成後即發放對應獎勵。</li>
+  </ol>
+  <h3>3.2 任務顯示「驗證失敗」怎麼辦？</h3>
+  <ul>
+    <li>確認每個步驟已真實完成（如社群帳號已正確綁定、鏈上交易已確認）；</li>
+    <li>部分鏈上任務的資料同步存在延遲，請等待 10–30 分鐘後重試；</li>
+    <li>若多次重試仍失敗，請攜帶任務名稱與錢包地址聯絡支援。</li>
+  </ul>
+  <h3>3.3 任務獎勵什麼時候發放？</h3>
+  <ul>
+    <li>平台積分／成長值：一般在驗證通過後即時到帳；</li>
+    <li>代幣或第三方獎勵：以該任務或活動頁面標注的發放時間為準，部分獎勵由第三方項目方發放，時間可能有所差異。</li>
+  </ul>
+  <h3>3.4 我可以用多個帳號／錢包參與同一任務嗎？</h3>
+  <p>不可以。使用多帳號、腳本、機器人或其他作弊手段參與任務，一經發現，平台有權取消獎勵資格、扣除成長值，情節嚴重者將封禁帳號。</p>
+
+  <h2>四、競技場（Arena）</h2>
+  <h3>4.1 Arena 是什麼？</h3>
+  <p>Arena 是 LevelUp Land 的競技板塊——一片由多個遊戲世界組成的試煉海域。每個世界都是一座獨立的競技場，有自己的主題、敘事與經濟參數，但共享同一條鐵律：規則寫進智能合約，任何人（包括平台自己）都無法篡改。</p>
+  <p>Arena 的首個世界是 NU 世界（NU World）：100 名勇士入場，鏈上隨機開獎，命運的層級當場揭曉——有人加冕君臨，有人榮耀而歸，有人倒下化作英靈，卻握著左右整個紀元走向的一票。隨著版圖擴展，更多平行世界將陸續在這片海域升起。</p>
+  <h3>4.2 排名如何計算？什麼時候結算？</h3>
+  <p>100 張售罄後，系統向 Chainlink VRF 請求隨機數並完成開獎。你可以在「我的持倉」中隨時查看狀態。</p>
+
+  <h2>五、抽獎（Giveaway）</h2>
+  <h3>5.1 如何參與 Giveaway？</h3>
+  <p>在 Giveaway 頁面參與完成任務。</p>
+  <h3>5.2 中獎後如何領取獎勵？</h3>
+  <p>提交錢包地址，獎勵會自動發放。</p>
+  <h3>5.3 開獎是否公平？</h3>
+  <p>使用 X 平台的抽獎系統進行抽獎，公平公正。</p>
+
+  <h2>六、獎勵與提取</h2>
+  <h3>6.1 我的獎勵在哪裡查看？</h3>
+  <p>登入後進入個人中心，可查看已獲得的積分、代幣與其他獎勵記錄。</p>
+  <h3>6.2 代幣獎勵如何提取到錢包？</h3>
+  <p>持倉頁面領取獎勵即可，需要支付一些 Gas。</p>
+  <h3>6.3 獎勵遲遲未到帳怎麼辦？</h3>
+  <ol>
+    <li>確認交易所在網路是否擁堵，可在區塊鏈瀏覽器查詢交易狀態；</li>
+    <li>確認領取的錢包地址與網路是否正確；</li>
+    <li>超過 24 小時仍未到帳，請聯絡支援並提供：錢包地址、活動／任務名稱、發生時間與相關截圖。</li>
+  </ol>
+
+  <h2>七、帳戶與安全</h2>
+  <h3>7.1 如何保護我的帳戶與資產？</h3>
+  <ul>
+    <li><strong>絕不向任何人透露私鑰或助記詞</strong>——官方人員永遠不會索取；</li>
+    <li>只透過唯一官方域名 <strong>levelup.land</strong> 訪問平台，將其加入書籤；</li>
+    <li>鏈上簽名與授權（Approve）前，仔細核對合約地址與授權範圍；</li>
+    <li>定期使用 Revoke.cash 等授權管理工具檢查並取消不必要的授權；</li>
+    <li>開啟社群平台的雙重驗證（2FA），防止綁定帳號被盜。</li>
+  </ul>
+  <h3>7.2 如何辨別官方渠道？</h3>
+  <p>官方渠道僅限：</p>
+  <ul>
+    <li>官網：<a href="https://levelup.land">levelup.land</a></li>
+    <li>X / Twitter：<a href="https://x.com/Level_Up_quest" target="_blank" rel="noopener">@Level_Up_quest</a></li>
+    <li>Telegram：<a href="https://t.me/LEVELUP_DAO" target="_blank" rel="noopener">t.me/LEVELUP_DAO</a></li>
+    <li>Discord：<a href="https://discord.gg/35RpYtTNuV" target="_blank" rel="noopener">discord.gg/35RpYtTNuV</a></li>
+  </ul>
+  <p>其他任何自稱官方的網站、私訊、空投連結均為詐騙。<strong>官方不會私訊你要求轉帳、支付手續費或提供助記詞。</strong></p>
+  <h3>7.3 我遇到了釣魚網站／詐騙，怎麼辦？</h3>
+  <ol>
+    <li>立即停止交互，不要簽名、不要授權、不要轉帳；</li>
+    <li>若已誤操作授權，立即透過授權管理工具撤銷相關授權，並將剩餘資產轉移至新錢包；</li>
+    <li>向官方支援舉報該釣魚連結，幫助其他航海者避開風險。</li>
+  </ol>
+  <h3>7.4 如何更換綁定的社群帳號／錢包？</h3>
+  <p>無法自行換綁，需聯絡平台工作人員。</p>
+
+  <h2>八、常見問題排查</h2>
+  <h3>8.1 頁面載入異常或按鈕無反應？</h3>
+  <ul>
+    <li>重新整理頁面，或清除瀏覽器快取後重試；</li>
+    <li>更換瀏覽器（建議使用最新版 Chrome）；</li>
+    <li>檢查錢包外掛是否為最新版本；</li>
+    <li>關閉可能衝突的瀏覽器外掛（如多個錢包外掛同時啟用）。</li>
+  </ul>
+  <h3>8.2 錢包連接不上？</h3>
+  <ul>
+    <li>確認錢包外掛已解鎖；</li>
+    <li>切換至平台支援的網路後重試；</li>
+    <li>在錢包的「已連接網站」中移除 levelup.land 後重新連接。</li>
+  </ul>
+  <h3>8.3 收不到驗證郵件／社群綁定失敗？</h3>
+  <p>檢查垃圾郵件、重發間隔、解綁重試步驟等。</p>
+
+  <h2>九、聯絡我們</h2>
+  <p>若以上內容未能解決你的問題，請透過以下方式聯絡：</p>
+  <ul>
+    <li><strong>電子郵件</strong>：<a href="mailto:support@levelup.land">support@levelup.land</a></li>
+    <li><strong>Discord 支援頻道</strong>：<a href="https://discord.gg/35RpYtTNuV" target="_blank" rel="noopener">discord.gg/35RpYtTNuV</a></li>
+  </ul>
+  <p>為了更快解決問題，聯絡時請盡量提供：錢包地址、問題發生時間、相關任務或活動名稱、截圖或交易哈希（TxHash）。</p>
+  <p><strong>支援回覆時間</strong>：一般於 1–3 個工作日內回覆。請注意，支援人員不會索取你的私鑰、助記詞，也不會要求你轉帳。</p>
+</article>
+
+<article data-lang-block="en">
+  <h1>Help Center</h1>
+  <p class="lead">Welcome to the LevelUp Land Help Center. Here you'll find answers to common questions about using the platform, participating in quests, claiming rewards, and keeping your account secure. If you can't find what you need, contact us using the options at the bottom of this page.</p>
+
+  <h2>1. Getting Started</h2>
+  <h3>1.1 What is LevelUp Land?</h3>
+  <p>LevelUp Land is the archipelago for growth-seekers — a Web3 quest and growth platform. Here you can discover trending projects, complete quests, compete in the Arena, join giveaways, and earn XP and rewards along the way.</p>
+  <h3>1.2 How do I get started?</h3>
+  <ol>
+    <li>Visit the only official website: <strong>levelup.land</strong>;</li>
+    <li>Click "Connect Wallet" in the top-right corner and choose your wallet (MetaMask, OKX Wallet, WalletConnect, and more are supported);</li>
+    <li>Complete the signature verification as prompted (the signature only proves wallet ownership — it incurs no on-chain fees and does not move your assets);</li>
+    <li>Once connected, you're ready to browse quests and set sail.</li>
+  </ol>
+  <h3>1.3 Does it cost anything to use the platform?</h3>
+  <p>Browsing and signing up are completely free. Some on-chain quests require gas fees charged by the underlying blockchain network when you interact — these fees go to the network, not to the platform.</p>
+  <h3>1.4 Which wallets and networks are supported?</h3>
+  <ul>
+    <li>Wallets: MetaMask, OKX Wallet, WalletConnect, and more</li>
+    <li>Networks: BNB Chain</li>
+  </ul>
+
+  <h2>2. Levels and XP</h2>
+  <h3>2.1 What is XP and how do I earn it?</h3>
+  <p>XP measures your growth progress across the archipelago. You can earn it by:</p>
+  <ul>
+    <li>Completing daily and weekly tasks;</li>
+    <li>Finishing quests and passing verification;</li>
+    <li>Competing in Arena events;</li>
+    <li>Inviting friends and joining community events.</li>
+  </ul>
+  <h3>2.2 Does XP expire or get deducted?</h3>
+  <p>XP does not expire. However, if cheating or rule violations are detected, the platform reserves the right to deduct the corresponding XP and take action on the account under the rules.</p>
+
+  <h2>3. Quests</h2>
+  <h3>3.1 How do I participate in a quest?</h3>
+  <ol>
+    <li>Browse active quests on the "Quest" page;</li>
+    <li>Click a quest card to view its requirements and rewards;</li>
+    <li>Complete the steps as instructed (e.g., following social accounts, on-chain interactions, quizzes);</li>
+    <li>Return to the quest page and click "Verify" — rewards are distributed once the system confirms completion.</li>
+  </ol>
+  <h3>3.2 What if verification fails?</h3>
+  <ul>
+    <li>Make sure every step was genuinely completed (e.g., social accounts correctly linked, on-chain transactions confirmed);</li>
+    <li>Data syncing for some on-chain quests can be delayed — wait 10–30 minutes and try again;</li>
+    <li>If it still fails after multiple attempts, contact support with the quest name and your wallet address.</li>
+  </ul>
+  <h3>3.3 When are quest rewards distributed?</h3>
+  <ul>
+    <li>Platform points / XP: usually credited immediately after verification;</li>
+    <li>Tokens or third-party rewards: refer to the distribution schedule stated on the quest or campaign page. Some rewards are distributed by third-party projects and timing may vary.</li>
+  </ul>
+  <h3>3.4 Can I use multiple accounts or wallets for the same quest?</h3>
+  <p>No. Using multiple accounts, scripts, bots, or other cheating methods will result in disqualification from rewards and deduction of XP; serious cases will lead to account bans.</p>
+
+  <h2>4. Arena</h2>
+  <h3>4.1 What is the Arena?</h3>
+  <p>The Arena is LevelUp Land's competitive realm — a sea of trials made up of multiple game worlds. Each world is an independent arena with its own theme, narrative, and economic parameters, yet all share one iron rule: the rules are written into smart contracts, and no one — not even the platform itself — can tamper with them.</p>
+  <p>The Arena's first world is NU World: 100 warriors enter, an on-chain random draw is held, and each one's tier of destiny is revealed on the spot — some are crowned as sovereigns, some return with honor, and some fall as heroic spirits, yet still hold a vote that shapes the course of the entire epoch. As the map expands, more parallel worlds will rise across these waters.</p>
+  <h3>4.2 How are rankings calculated? When are results settled?</h3>
+  <p>Once all 100 entries are sold out, the system requests a random number from Chainlink VRF and completes the draw. You can check the status at any time under "My Positions".</p>
+
+  <h2>5. Giveaways</h2>
+  <h3>5.1 How do I join a giveaway?</h3>
+  <p>Complete the tasks on the Giveaway page to enter.</p>
+  <h3>5.2 How do I claim my prize if I win?</h3>
+  <p>Submit your wallet address and the reward will be distributed automatically.</p>
+  <h3>5.3 Is the draw fair?</h3>
+  <p>Draws are conducted using the X platform's giveaway system, ensuring fairness and impartiality.</p>
+
+  <h2>6. Rewards and Withdrawals</h2>
+  <h3>6.1 Where can I view my rewards?</h3>
+  <p>After logging in, go to your Profile to view your points, tokens, and reward history.</p>
+  <h3>6.2 How do I withdraw token rewards to my wallet?</h3>
+  <p>Claim your rewards on the Positions page. A small amount of gas is required.</p>
+  <h3>6.3 What if my reward hasn't arrived?</h3>
+  <ol>
+    <li>Check whether the network is congested — you can look up the transaction status on a blockchain explorer;</li>
+    <li>Confirm that the receiving wallet address and network are correct;</li>
+    <li>If the reward still hasn't arrived after 24 hours, contact support with: your wallet address, the campaign/quest name, the time it occurred, and relevant screenshots.</li>
+  </ol>
+
+  <h2>7. Account and Security</h2>
+  <h3>7.1 How do I keep my account and assets safe?</h3>
+  <ul>
+    <li><strong>Never share your private key or seed phrase with anyone</strong> — official staff will never ask for them;</li>
+    <li>Only access the platform via the sole official domain <strong>levelup.land</strong>, and bookmark it;</li>
+    <li>Before signing or approving anything on-chain, carefully verify the contract address and the scope of the approval;</li>
+    <li>Regularly review and revoke unnecessary approvals using tools such as Revoke.cash;</li>
+    <li>Enable two-factor authentication (2FA) on your linked social accounts to prevent takeovers.</li>
+  </ul>
+  <h3>7.2 How do I identify official channels?</h3>
+  <p>Official channels are limited to:</p>
+  <ul>
+    <li>Website: <a href="https://levelup.land">levelup.land</a></li>
+    <li>X / Twitter: <a href="https://x.com/Level_Up_quest" target="_blank" rel="noopener">@Level_Up_quest</a></li>
+    <li>Telegram: <a href="https://t.me/LEVELUP_DAO" target="_blank" rel="noopener">t.me/LEVELUP_DAO</a></li>
+    <li>Discord: <a href="https://discord.gg/35RpYtTNuV" target="_blank" rel="noopener">discord.gg/35RpYtTNuV</a></li>
+  </ul>
+  <p>Any other website, direct message, or airdrop link claiming to be official is a scam. <strong>We will never DM you asking for transfers, fees, or your seed phrase.</strong></p>
+  <h3>7.3 I encountered a phishing site or scam — what should I do?</h3>
+  <ol>
+    <li>Stop interacting immediately — do not sign, approve, or transfer anything;</li>
+    <li>If you have already granted an approval by mistake, revoke it immediately using an approval management tool and move remaining assets to a new wallet;</li>
+    <li>Report the phishing link to official support to help protect other voyagers.</li>
+  </ol>
+  <h3>7.4 How do I change my linked social account or wallet?</h3>
+  <p>Linked accounts and wallets cannot be changed by yourself. Please contact platform staff for assistance.</p>
+
+  <h2>8. Troubleshooting</h2>
+  <h3>8.1 The page won't load properly or buttons don't respond?</h3>
+  <ul>
+    <li>Refresh the page, or clear your browser cache and try again;</li>
+    <li>Switch browsers (latest version of Chrome is recommended);</li>
+    <li>Make sure your wallet extension is up to date;</li>
+    <li>Disable conflicting browser extensions (e.g., multiple wallet extensions enabled at once).</li>
+  </ul>
+  <h3>8.2 Can't connect my wallet?</h3>
+  <ul>
+    <li>Make sure your wallet extension is unlocked;</li>
+    <li>Switch to a supported network and try again;</li>
+    <li>Remove levelup.land from your wallet's "Connected sites" list and reconnect.</li>
+  </ul>
+  <h3>8.3 Not receiving verification emails / social account linking fails?</h3>
+  <p>Check your spam folder, wait for the resend interval, or unlink and try again.</p>
+
+  <h2>9. Contact Us</h2>
+  <p>If the above doesn't solve your problem, reach us via:</p>
+  <ul>
+    <li><strong>Email</strong>: <a href="mailto:support@levelup.land">support@levelup.land</a></li>
+    <li><strong>Discord support channel</strong>: <a href="https://discord.gg/35RpYtTNuV" target="_blank" rel="noopener">discord.gg/35RpYtTNuV</a></li>
+  </ul>
+  <p>To help us resolve your issue faster, please include: your wallet address, when the issue occurred, the relevant quest or campaign name, and screenshots or the transaction hash (TxHash).</p>
+  <p><strong>Response time</strong>: We typically reply within 1–3 business days. Please note that support staff will never ask for your private key or seed phrase, and will never ask you to transfer funds.</p>
+</article>
+
+</main>
+
+<footer>
+  <span data-zh="© 2026 LevelUp Land. 成長者的群島。" data-en="© 2026 LevelUp Land. The Archipelago of Growth.">© 2026 LevelUp Land. The Archipelago of Growth.</span>
+  <div class="foot-links">
+    <a href="index.html" data-zh="回首頁" data-en="Home">Home</a>
+    <a href="https://docs.levelup.land" data-zh="文件" data-en="Docs">Docs</a>
+    <a href="https://levelup.land/home" data-zh="啟動應用" data-en="Launch App">Launch App</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var TITLES = { zh: '幫助中心 · LevelUp Land', en: 'Help Center · LevelUp Land' };
+  var saved = null; try { saved = localStorage.getItem('ll_lang'); } catch (e) {}
+  var setLang = function (l) {
+    document.documentElement.lang = l === 'zh' ? 'zh-Hant' : 'en';
+    document.title = TITLES[l];
+    document.querySelectorAll('[data-lang-block]').forEach(function (el) { el.hidden = el.dataset.langBlock !== l; });
+    document.querySelectorAll('[data-zh]').forEach(function (el) { el.textContent = l === 'zh' ? el.dataset.zh : el.dataset.en; });
+    document.querySelectorAll('.lang-toggle button').forEach(function (b) { b.classList.toggle('on', b.dataset.set === l); });
+  };
+  document.querySelectorAll('.lang-toggle button').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.set); });
+  });
+  setLang(saved === 'zh-TW' ? 'zh' : 'en');
+})();
+</script>
+</body>
+</html>
